@@ -30,7 +30,7 @@ Firebase idToken 通常有效一小时，refresh token 没有固定的一小时�
 刷新接口返回的 refresh token 只用于当前进程，不会自动改写 GitHub Secret。
 有效期依据：[Firebase 会话说明](https://firebase.google.com/docs/auth/admin/manage-sessions)。
 
-工作流每小时第 17 分钟检查游戏 master 版本。GitHub 定时运行可能延迟。
+工作流每天在北京时间 04:10、10:10、16:10、22:10 检查游戏 master 版本。GitHub 定时运行可能延迟。
 只有版本变化时才下载、解密并生成 YAML，全部成功后提交 `gakumasu-diff/orig/*.yaml`
 和 `gakumasu-diff/master-version.txt` 到 main。JSON 转换留在本机，远端工作流不安装
 Python/PyYAML，也不修改或提交 `gakumasu-diff/json`。
