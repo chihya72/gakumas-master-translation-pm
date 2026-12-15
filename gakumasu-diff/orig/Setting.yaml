@@ -126,7 +126,7 @@
   idolCardPrimaStellaDearnessLevel: 37
   researchPointLimit: 99999999
   profileReport2026Enable: true
-  memoryInheritSelectAfterCardEnable: false
+  memoryInheritSelectAfterCardEnable: true
   iosAppStorageLimitMax: 15
   iosAppStorageLimitMin: 8
   androidAppStorageLimitMax: 15
@@ -307,10 +307,10 @@
   refineMaxSubMemoryCount: 9
   refineRankingDisplayCount: 100
   refineRankingRankLimit: 10000
-  refineMemoryRecommendProduceCardCoefficientPermil: 6000
-  refineMemoryRecommendProduceItemCoefficientPermil: 8000
-  refineMemoryRecommendDeckBuffCoefficientPermil: 1300
-  trailEventPortalAggregationEnable: false
+  refineMemoryRecommendProduceCardCoefficientPermil: 1000
+  refineMemoryRecommendProduceItemCoefficientPermil: 1500
+  refineMemoryRecommendDeckBuffCoefficientPermil: 1100
+  trailEventPortalAggregationEnable: true
   webStoreLinkURL: https://gakuen.idolmaster-official.jp/
   webStoreShopBannerIOSDisplayEnable: false
   webStoreShopBannerIOSAssetID: img_web-store_home-jewel-shop-banner
