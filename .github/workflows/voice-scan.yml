@@ -28,13 +28,13 @@ jobs:
       PYTHONIOENCODING: utf-8
     steps:
       - name: Read synced master data
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
           sparse-checkout: gakumasu-diff/orig
       - name: Read scanner and catalog without audio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: chihya72/gakumas-translation-work
           ref: main
@@ -47,11 +47,11 @@ jobs:
             /home-voice/octo_source.py
             /home-voice/resource-requirements.txt
             /home-voice/data/voices.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Restore previous report if available
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/voice_scan.json
           key: voice-scan-${{ github.run_id }}-${{ github.run_attempt }}
@@ -70,7 +70,7 @@ jobs:
           Get-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'voice_scan.md') -Raw |
             Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
       - name: Keep the report with this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: voice-scan
           path: |
