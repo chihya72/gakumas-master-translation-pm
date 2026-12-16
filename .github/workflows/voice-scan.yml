@@ -1,0 +1,80 @@
+name: Voice scan
+
+on:
+  workflow_run:
+    workflows: ["Independent master data update"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    # Octo may change even when the master sync has nothing to commit.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Read synced master data
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: gakumasu-diff/orig
+      - name: Read scanner and catalog without audio
+        uses: actions/checkout@v4
+        with:
+          repository: chihya72/gakumas-translation-work
+          ref: main
+          path: voice-work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /home-voice/voice_scan.py
+            /home-voice/pipeline.py
+            /home-voice/octo_source.py
+            /home-voice/resource-requirements.txt
+            /home-voice/data/voices.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore previous report if available
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/voice_scan.json
+          key: voice-scan-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            voice-scan-
+      - name: Compare current manifests and write summary
+        run: |
+          $tool = Join-Path $env:GITHUB_WORKSPACE 'voice-work\home-voice'
+          $master = Join-Path $env:GITHUB_WORKSPACE 'gakumasu-diff\orig'
+          [string[]]$install = @('-m', 'pip', 'install', '-r', (Join-Path $tool 'resource-requirements.txt'))
+          & python @install
+          if ($LASTEXITCODE -ne 0) { throw 'Installing scanner dependencies failed' }
+          [string[]]$scan = @('-B', (Join-Path $tool 'voice_scan.py'), '--master-dir', $master, '--output-dir', $env:RUNNER_TEMP)
+          & python @scan
+          if ($LASTEXITCODE -ne 0) { throw 'Voice scan failed' }
+          Get-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'voice_scan.md') -Raw |
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+      - name: Keep the report with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-scan
+          path: |
+            ${{ runner.temp }}/voice_scan.md
+            ${{ runner.temp }}/voice_scan.csv
+            ${{ runner.temp }}/voice_scan.json
+          if-no-files-found: error
