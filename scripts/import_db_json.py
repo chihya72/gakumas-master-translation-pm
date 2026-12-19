@@ -39,6 +39,9 @@ def fill_back_translations(data_obj, primary_keys, trans_map, filename=None):
     # 先拼出 baseKey
     pk_parts = []
     for pk in primary_keys:
+        # 与导出一致，任务描述通过原触发器键和数组下标定位。
+        if pk.startswith("examMissionProduceDescriptions."):
+            continue
         if "." not in pk:
             val = data_obj.get(pk, "")
             pk_parts.append(str(val))

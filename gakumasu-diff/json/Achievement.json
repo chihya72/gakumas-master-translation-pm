@@ -1086,6 +1086,36 @@
             "description": "【「ねえ、言っちゃうよ。」】秦谷 美鈴の特訓段階を{threshold}にする"
         },
         {
+            "id": "achieve-i_card-hmsz-3-022-01",
+            "name": "海底のゆりかご",
+            "description": "【海奏ララバイ】秦谷 美鈴のプロデュースで最終試験に合格"
+        },
+        {
+            "id": "achieve-i_card-hmsz-3-022-02",
+            "name": "海奏ララバイ",
+            "description": "【海奏ララバイ】秦谷 美鈴の特訓段階を{threshold}にする"
+        },
+        {
+            "id": "achieve-i_card-hmsz-3-022-03",
+            "name": "おやすみなさい",
+            "description": "【海奏ララバイ】秦谷 美鈴のプロデュースで評価A+以上を{threshold}回獲得"
+        },
+        {
+            "id": "achieve-i_card-hmsz-3-022-04",
+            "name": "海奏ララバイ +",
+            "description": "【海奏ララバイ】秦谷 美鈴の特訓段階を{threshold}にする"
+        },
+        {
+            "id": "achieve-i_card-hmsz-3-022-05",
+            "name": "海奏ララバイ ++",
+            "description": "【海奏ララバイ】秦谷 美鈴の特訓段階を{threshold}にする"
+        },
+        {
+            "id": "achieve-i_card-hmsz-3-022-06",
+            "name": "海奏ララバイ +++",
+            "description": "【海奏ララバイ】秦谷 美鈴の特訓段階を{threshold}にする"
+        },
+        {
             "id": "achieve-i_card-hrnm-2-000-04",
             "name": "『私らしさ』のはじまり +",
             "description": "【『私らしさ』のはじまり】姫崎 莉波の特訓段階を{threshold}にする"
@@ -4521,6 +4551,46 @@
             "description": "有村 麻央で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-amao-refine-001",
+            "name": "誇れる自分に",
+            "description": "有村 麻央のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-002",
+            "name": "価値ある使い道",
+            "description": "有村 麻央のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-003",
+            "name": "磨けば光る",
+            "description": "有村 麻央のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-004",
+            "name": "輝きに曇りなし",
+            "description": "有村 麻央のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-005",
+            "name": "気合チャージ",
+            "description": "有村 麻央のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-006",
+            "name": "こだわりコレクション",
+            "description": "有村 麻央のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-007",
+            "name": "麻央専用カスタマイズ",
+            "description": "有村 麻央のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-amao-refine-008",
+            "name": "ミッションクリアですね",
+            "description": "有村 麻央のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-atbm-000",
             "name": "価値の証明",
             "description": "雨夜 燕でTrue Endをみる"
@@ -4709,6 +4779,46 @@
             "id": "achieve-p_idol-atbm-039",
             "name": "百錬成鋼",
             "description": "雨夜 燕で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-001",
+            "name": "実力の証明",
+            "description": "雨夜 燕のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-002",
+            "name": "堅実なやりくり",
+            "description": "雨夜 燕のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-003",
+            "name": "研ぎ澄まされた実力",
+            "description": "雨夜 燕のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-004",
+            "name": "増していく切れ味",
+            "description": "雨夜 燕のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-005",
+            "name": "闘志チャージ",
+            "description": "雨夜 燕のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-006",
+            "name": "厳選コレクション",
+            "description": "雨夜 燕のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-007",
+            "name": "燕専用カスタマイズ",
+            "description": "雨夜 燕のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-atbm-refine-008",
+            "name": "ミッションクリアだ",
+            "description": "雨夜 燕のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-card-amao-002-1",
@@ -5176,6 +5286,46 @@
             "description": "藤田 ことねで{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-fktn-refine-001",
+            "name": "期待にお応え♪",
+            "description": "藤田 ことねのTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-002",
+            "name": "お得に使いこなせ！",
+            "description": "藤田 ことねのTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-003",
+            "name": "かわいさアップデート",
+            "description": "藤田 ことねのTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-004",
+            "name": "最高更新中♡",
+            "description": "藤田 ことねのTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-005",
+            "name": "活力チャージ♪",
+            "description": "藤田 ことねのTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-006",
+            "name": "かわいいコレクション",
+            "description": "藤田 ことねのTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-007",
+            "name": "ことね専用カスタマイズ",
+            "description": "藤田 ことねのTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-fktn-refine-008",
+            "name": "ミッションクリアで～す♡",
+            "description": "藤田 ことねのTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-hkne-000",
             "name": "ふたつの夢",
             "description": "氷渡 香名江でTrue Endをみる"
@@ -5339,6 +5489,46 @@
             "id": "achieve-p_idol-hkne-039",
             "name": "知見を活かして",
             "description": "氷渡 香名江で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-001",
+            "name": "学びの成果",
+            "description": "氷渡 香名江のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-002",
+            "name": "必要経費",
+            "description": "氷渡 香名江のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-003",
+            "name": "広がる知見",
+            "description": "氷渡 香名江のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-004",
+            "name": "まだ見ぬ自分へ",
+            "description": "氷渡 香名江のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-005",
+            "name": "癒しチャージ",
+            "description": "氷渡 香名江のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-006",
+            "name": "とっておきコレクション",
+            "description": "氷渡 香名江のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-007",
+            "name": "香名江専用カスタマイズ",
+            "description": "氷渡 香名江のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-hkne-refine-008",
+            "name": "ミッションクリアしました",
+            "description": "氷渡 香名江のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-hmsz-000",
@@ -5529,6 +5719,46 @@
             "id": "achieve-p_idol-hmsz-039",
             "name": "頂への足がかり",
             "description": "秦谷 美鈴で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-001",
+            "name": "すべては通過点",
+            "description": "秦谷 美鈴のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-002",
+            "name": "上手な使い道",
+            "description": "秦谷 美鈴のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-003",
+            "name": "高みへ至る道筋",
+            "description": "秦谷 美鈴のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-004",
+            "name": "余裕綽々",
+            "description": "秦谷 美鈴のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-005",
+            "name": "ひと息チャージ",
+            "description": "秦谷 美鈴のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-006",
+            "name": "気ままなコレクション",
+            "description": "秦谷 美鈴のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-007",
+            "name": "美鈴専用カスタマイズ",
+            "description": "秦谷 美鈴のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-hmsz-refine-008",
+            "name": "ミッションクリアです",
+            "description": "秦谷 美鈴のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-hrnm-000",
@@ -5726,6 +5956,46 @@
             "description": "姫崎 莉波で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-hrnm-refine-001",
+            "name": "ふたりで越えた壁",
+            "description": "姫崎 莉波のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-002",
+            "name": "使い方は計画的に",
+            "description": "姫崎 莉波のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-003",
+            "name": "積み重ねた自信",
+            "description": "姫崎 莉波のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-004",
+            "name": "努力は実を結ぶ",
+            "description": "姫崎 莉波のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-005",
+            "name": "ご褒美チャージ♪",
+            "description": "姫崎 莉波のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-006",
+            "name": "お気に入りコレクション",
+            "description": "姫崎 莉波のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-007",
+            "name": "莉波専用カスタマイズ",
+            "description": "姫崎 莉波のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-hrnm-refine-008",
+            "name": "ミッションクリアだね♪",
+            "description": "姫崎 莉波のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-hski-000",
             "name": "無敵のトップアイドル",
             "description": "花海 咲季でTrue Endをみる"
@@ -5921,6 +6191,46 @@
             "description": "花海 咲季で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-hski-refine-001",
+            "name": "トップはわたしたち！",
+            "description": "花海 咲季のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-002",
+            "name": "出し惜しみなし！",
+            "description": "花海 咲季のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-003",
+            "name": "勝利への布石",
+            "description": "花海 咲季のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-004",
+            "name": "ベストを越える一手",
+            "description": "花海 咲季のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-005",
+            "name": "栄養チャージ！",
+            "description": "花海 咲季のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-006",
+            "name": "完璧コレクション",
+            "description": "花海 咲季のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-007",
+            "name": "咲季専用カスタマイズ",
+            "description": "花海 咲季のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-hski-refine-008",
+            "name": "ミッションクリアよ！",
+            "description": "花海 咲季のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-hume-000",
             "name": "人生最高のファインプレー",
             "description": "花海 佑芽でTrue Endをみる"
@@ -6109,6 +6419,46 @@
             "id": "achieve-p_idol-hume-039",
             "name": "わくわくの腕試し",
             "description": "花海 佑芽で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-001",
+            "name": "難関上等！",
+            "description": "花海 佑芽のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-002",
+            "name": "未来への先行投資",
+            "description": "花海 佑芽のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-003",
+            "name": "天井知らずの成長",
+            "description": "花海 佑芽のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-004",
+            "name": "抜群の勝負勘",
+            "description": "花海 佑芽のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-005",
+            "name": "エネルギーチャージ！",
+            "description": "花海 佑芽のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-006",
+            "name": "わくわくコレクション",
+            "description": "花海 佑芽のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-007",
+            "name": "佑芽専用カスタマイズ",
+            "description": "花海 佑芽のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-hume-refine-008",
+            "name": "ミッションクリアですっ！",
+            "description": "花海 佑芽のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-jsna-000",
@@ -6306,6 +6656,46 @@
             "description": "十王 星南で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-jsna-refine-001",
+            "name": "終わりなき挑戦",
+            "description": "十王 星南のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-002",
+            "name": "采配の見せどころ",
+            "description": "十王 星南のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-003",
+            "name": "打つ手は尽きない",
+            "description": "十王 星南のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-004",
+            "name": "歴戦の貫禄",
+            "description": "十王 星南のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-005",
+            "name": "アイドル力チャージ！",
+            "description": "十王 星南のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-006",
+            "name": "自慢のコレクション",
+            "description": "十王 星南のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-007",
+            "name": "星南専用カスタマイズ",
+            "description": "十王 星南のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-jsna-refine-008",
+            "name": "ミッションクリアね",
+            "description": "十王 星南のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-kcna-000",
             "name": "レベル1の駆け出しアイドル",
             "description": "倉本 千奈でTrue Endをみる"
@@ -6496,6 +6886,46 @@
             "description": "倉本 千奈で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-kcna-refine-001",
+            "name": "立派な成果",
+            "description": "倉本 千奈のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-002",
+            "name": "大盤振る舞い",
+            "description": "倉本 千奈のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-003",
+            "name": "日々、進化中！",
+            "description": "倉本 千奈のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-004",
+            "name": "たしかな歩み",
+            "description": "倉本 千奈のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-005",
+            "name": "笑顔チャージ♪",
+            "description": "倉本 千奈のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-006",
+            "name": "ときめきコレクション",
+            "description": "倉本 千奈のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-007",
+            "name": "千奈専用カスタマイズ",
+            "description": "倉本 千奈のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-kcna-refine-008",
+            "name": "ミッションクリアですわ！",
+            "description": "倉本 千奈のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-kllj-000",
             "name": "光",
             "description": "葛城 リーリヤでTrue Endをみる"
@@ -6684,6 +7114,46 @@
             "id": "achieve-p_idol-kllj-039",
             "name": "挑んだ数だけ力になる",
             "description": "葛城 リーリヤで{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-001",
+            "name": "着実に前へ",
+            "description": "葛城 リーリヤのTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-002",
+            "name": "今が使いどき",
+            "description": "葛城 リーリヤのTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-003",
+            "name": "力をものにして",
+            "description": "葛城 リーリヤのTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-004",
+            "name": "ひとつずつ確かなものに",
+            "description": "葛城 リーリヤのTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-005",
+            "name": "勇気チャージ",
+            "description": "葛城 リーリヤのTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-006",
+            "name": "こつこつコレクション",
+            "description": "葛城 リーリヤのTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-007",
+            "name": "リーリヤ専用カスタマイズ",
+            "description": "葛城 リーリヤのTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-kllj-refine-008",
+            "name": "ミッションクリアです……！",
+            "description": "葛城 リーリヤのTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-shro-000",
@@ -6881,6 +7351,46 @@
             "description": "篠澤 広で{threshold}回コンテストに挑戦"
         },
         {
+            "id": "achieve-p_idol-shro-refine-001",
+            "name": "苦しいのものぞむところ",
+            "description": "篠澤 広のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-002",
+            "name": "可能性に賭けて",
+            "description": "篠澤 広のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-003",
+            "name": "伸びしろ十分",
+            "description": "篠澤 広のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-004",
+            "name": "苦しくて、楽しい",
+            "description": "篠澤 広のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-005",
+            "name": "ぱわー、チャージ",
+            "description": "篠澤 広のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-006",
+            "name": "だいすきコレクション",
+            "description": "篠澤 広のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-007",
+            "name": "広専用カスタマイズ",
+            "description": "篠澤 広のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-shro-refine-008",
+            "name": "みっしょん、クリア",
+            "description": "篠澤 広のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
+        },
+        {
             "id": "achieve-p_idol-ssmk-000",
             "name": "踏み出した一歩",
             "description": "紫雲 清夏でTrue Endをみる"
@@ -7069,6 +7579,46 @@
             "id": "achieve-p_idol-ssmk-039",
             "name": "挑戦の足跡",
             "description": "紫雲 清夏で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-001",
+            "name": "胸を張れるあたしに",
+            "description": "紫雲 清夏のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-002",
+            "name": "活用上手♪",
+            "description": "紫雲 清夏のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-003",
+            "name": "身に付けた強さ",
+            "description": "紫雲 清夏のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-004",
+            "name": "羽ばたきの軌跡",
+            "description": "紫雲 清夏のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-005",
+            "name": "モチベチャージ♪",
+            "description": "紫雲 清夏のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-006",
+            "name": "キラキラコレクション",
+            "description": "紫雲 清夏のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-007",
+            "name": "清夏専用カスタマイズ",
+            "description": "紫雲 清夏のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-ssmk-refine-008",
+            "name": "ミッションクリア～♪",
+            "description": "紫雲 清夏のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achieve-p_idol-ttmr-000",
@@ -7264,6 +7814,46 @@
             "id": "achieve-p_idol-ttmr-039",
             "name": "腕が鳴る闘い",
             "description": "月村 手毬で{threshold}回コンテストに挑戦"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-001",
+            "name": "全力が当たり前",
+            "description": "月村 手毬のTOPSでセクションを{threshold}回突破"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-002",
+            "name": "使えるものは使う",
+            "description": "月村 手毬のTOPSでPポイントを{threshold}使用"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-003",
+            "name": "飽くなき向上心",
+            "description": "月村 手毬のTOPSでスキルカードを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-004",
+            "name": "最高を塗り替えて",
+            "description": "月村 手毬のTOPSでスキルカードを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-005",
+            "name": "スタミナチャージ",
+            "description": "月村 手毬のTOPSでPドリンクを{threshold}回使用"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-006",
+            "name": "よくばりコレクション",
+            "description": "月村 手毬のTOPSでPアイテムを合計{threshold}獲得"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-007",
+            "name": "手毬専用カスタマイズ",
+            "description": "月村 手毬のTOPSでスキルカードを{threshold}回カスタマイズ"
+        },
+        {
+            "id": "achieve-p_idol-ttmr-refine-008",
+            "name": "ミッション、クリア",
+            "description": "月村 手毬のTOPSでレッスン・試験中に出現するミッションを{threshold}個達成"
         },
         {
             "id": "achievement_char_hume-024",

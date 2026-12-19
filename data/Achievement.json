@@ -1086,6 +1086,36 @@
       "description": "【「我要说了哦。」】秦谷美铃的特训阶段提升至{threshold}级"
     },
     {
+      "id": "achieve-i_card-hmsz-3-022-01",
+      "name": "海底的摇篮",
+      "description": "【海奏摇篮曲】秦谷美铃的培育中通过最终考试"
+    },
+    {
+      "id": "achieve-i_card-hmsz-3-022-02",
+      "name": "海奏摇篮曲",
+      "description": "【海奏摇篮曲】秦谷美铃的特训阶段提升至{threshold}级"
+    },
+    {
+      "id": "achieve-i_card-hmsz-3-022-03",
+      "name": "晚安",
+      "description": "【海奏摇篮曲】秦谷美铃的培育中获得{threshold}次A+以上的评价"
+    },
+    {
+      "id": "achieve-i_card-hmsz-3-022-04",
+      "name": "海奏摇篮曲 +",
+      "description": "【海奏摇篮曲】秦谷美铃的特训阶段提升至{threshold}级"
+    },
+    {
+      "id": "achieve-i_card-hmsz-3-022-05",
+      "name": "海奏摇篮曲 ++",
+      "description": "【海奏摇篮曲】秦谷美铃的特训阶段提升至{threshold}级"
+    },
+    {
+      "id": "achieve-i_card-hmsz-3-022-06",
+      "name": "海奏摇篮曲 +++",
+      "description": "【海奏摇篮曲】秦谷美铃的特训阶段提升至{threshold}级"
+    },
+    {
       "id": "achieve-i_card-hrnm-2-000-04",
       "name": "『自我』的开始 +",
       "description": "【『自我』的开始】姬崎莉波的特训阶段提升至{threshold}级"
@@ -4398,7 +4428,7 @@
     {
       "id": "achieve-p_idol-amao-012",
       "name": "清爽饮料",
-      "description": "在有村麻央的培育中使用P饮料{threshold}次"
+      "description": "在有村麻央的培育中使用{threshold}次P饮料"
     },
     {
       "id": "achieve-p_idol-amao-013",
@@ -4521,6 +4551,46 @@
       "description": "有村麻央挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-amao-refine-001",
+      "name": "成为让自己骄傲的人",
+      "description": "有村麻央在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-002",
+      "name": "用得其所",
+      "description": "有村麻央在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-003",
+      "name": "越打磨越闪亮",
+      "description": "有村麻央在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-004",
+      "name": "光芒不减分毫",
+      "description": "有村麻央在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-005",
+      "name": "干劲补给",
+      "description": "有村麻央在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-006",
+      "name": "精心挑选的收藏",
+      "description": "有村麻央在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-007",
+      "name": "麻央专属定制",
+      "description": "有村麻央在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-amao-refine-008",
+      "name": "任务顺利完成了呢",
+      "description": "有村麻央在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-atbm-000",
       "name": "价值的证明",
       "description": "观看雨夜燕的True End"
@@ -4593,7 +4663,7 @@
     {
       "id": "achieve-p_idol-atbm-012",
       "name": "滋养强壮",
-      "description": "在雨夜燕的培育中使用P饮料{threshold}次"
+      "description": "在雨夜燕的培育中使用{threshold}次P饮料"
     },
     {
       "id": "achieve-p_idol-atbm-013",
@@ -4709,6 +4779,46 @@
       "id": "achieve-p_idol-atbm-039",
       "name": "百炼成钢",
       "description": "雨夜燕挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-001",
+      "name": "实力的证明",
+      "description": "雨夜燕在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-002",
+      "name": "精打细算",
+      "description": "雨夜燕在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-003",
+      "name": "千锤百炼的实力",
+      "description": "雨夜燕在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-004",
+      "name": "锋芒渐露",
+      "description": "雨夜燕在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-005",
+      "name": "斗志补给",
+      "description": "雨夜燕在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-006",
+      "name": "严选收藏",
+      "description": "雨夜燕在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-007",
+      "name": "燕专属定制",
+      "description": "雨夜燕在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-atbm-refine-008",
+      "name": "任务完成了",
+      "description": "雨夜燕在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-card-amao-002-1",
@@ -5176,6 +5286,46 @@
       "description": "藤田琴音挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-fktn-refine-001",
+      "name": "不负期待♪",
+      "description": "藤田琴音在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-002",
+      "name": "要花得划算！",
+      "description": "藤田琴音在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-003",
+      "name": "可爱再升级",
+      "description": "藤田琴音在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-004",
+      "name": "最佳纪录刷新中♡",
+      "description": "藤田琴音在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-005",
+      "name": "活力补给♪",
+      "description": "藤田琴音在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-006",
+      "name": "可爱收藏",
+      "description": "藤田琴音在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-007",
+      "name": "琴音专属定制",
+      "description": "藤田琴音在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-fktn-refine-008",
+      "name": "任务完成啦～♡",
+      "description": "藤田琴音在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-hkne-000",
       "name": "两个梦想",
       "description": "观看冰渡香名江的True End"
@@ -5339,6 +5489,46 @@
       "id": "achieve-p_idol-hkne-039",
       "name": "学以致用",
       "description": "冰渡香名江挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-001",
+      "name": "学习的成果",
+      "description": "冰渡香名江在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-002",
+      "name": "必要开支",
+      "description": "冰渡香名江在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-003",
+      "name": "眼界渐宽",
+      "description": "冰渡香名江在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-004",
+      "name": "遇见未知的自己",
+      "description": "冰渡香名江在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-005",
+      "name": "治愈补给",
+      "description": "冰渡香名江在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-006",
+      "name": "压箱底的珍藏",
+      "description": "冰渡香名江在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-007",
+      "name": "香名江专属定制",
+      "description": "冰渡香名江在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hkne-refine-008",
+      "name": "任务已完成",
+      "description": "冰渡香名江在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-hmsz-000",
@@ -5531,6 +5721,46 @@
       "description": "秦谷美铃挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-hmsz-refine-001",
+      "name": "一切都只是途中的一站",
+      "description": "秦谷美铃在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-002",
+      "name": "物尽其用",
+      "description": "秦谷美铃在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-003",
+      "name": "通往高处的路",
+      "description": "秦谷美铃在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-004",
+      "name": "游刃有余",
+      "description": "秦谷美铃在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-005",
+      "name": "歇口气，充充电",
+      "description": "秦谷美铃在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-006",
+      "name": "随心收藏",
+      "description": "秦谷美铃在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-007",
+      "name": "美铃专属定制",
+      "description": "秦谷美铃在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hmsz-refine-008",
+      "name": "任务完成了哦",
+      "description": "秦谷美铃在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-hrnm-000",
       "name": "真实的心意",
       "description": "观看姬崎莉波的True End"
@@ -5603,7 +5833,7 @@
     {
       "id": "achieve-p_idol-hrnm-012",
       "name": "滋润心灵",
-      "description": "在姬崎莉波的培育中使用P饮料{threshold}次"
+      "description": "在姬崎莉波的培育中使用{threshold}次P饮料"
     },
     {
       "id": "achieve-p_idol-hrnm-013",
@@ -5724,6 +5954,46 @@
       "id": "achieve-p_idol-hrnm-039",
       "name": "让挑战化作自信",
       "description": "姬崎莉波挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-001",
+      "name": "两人一起跨过的难关",
+      "description": "姬崎莉波在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-002",
+      "name": "花钱要有计划",
+      "description": "姬崎莉波在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-003",
+      "name": "一点点积攒的自信",
+      "description": "姬崎莉波在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-004",
+      "name": "努力终有回报",
+      "description": "姬崎莉波在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-005",
+      "name": "犒劳一下自己♪",
+      "description": "姬崎莉波在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-006",
+      "name": "心爱的收藏",
+      "description": "姬崎莉波在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-007",
+      "name": "莉波专属定制",
+      "description": "姬崎莉波在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hrnm-refine-008",
+      "name": "任务完成了呢♪",
+      "description": "姬崎莉波在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-hski-000",
@@ -5921,6 +6191,46 @@
       "description": "花海咲季挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-hski-refine-001",
+      "name": "我们才是第一！",
+      "description": "花海咲季在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-002",
+      "name": "毫无保留！",
+      "description": "花海咲季在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-003",
+      "name": "为胜利布局",
+      "description": "花海咲季在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-004",
+      "name": "超越巅峰的一招",
+      "description": "花海咲季在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-005",
+      "name": "营养补给！",
+      "description": "花海咲季在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-006",
+      "name": "完美收藏",
+      "description": "花海咲季在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-007",
+      "name": "咲季专属定制",
+      "description": "花海咲季在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hski-refine-008",
+      "name": "任务完成啦！",
+      "description": "花海咲季在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-hume-000",
       "name": "人生最精彩的发挥",
       "description": "观看花海佑芽的True End"
@@ -5993,7 +6303,7 @@
     {
       "id": "achieve-p_idol-hume-012",
       "name": "想要很多！",
-      "description": "在花海佑芽的培育中使用P饮料{threshold}次"
+      "description": "在花海佑芽的培育中使用{threshold}次P饮料"
     },
     {
       "id": "achieve-p_idol-hume-013",
@@ -6109,6 +6419,46 @@
       "id": "achieve-p_idol-hume-039",
       "name": "迫不及待想试试身手",
       "description": "花海佑芽挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-001",
+      "name": "越难越好！",
+      "description": "花海佑芽在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-002",
+      "name": "为未来提前投资",
+      "description": "花海佑芽在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-003",
+      "name": "成长无上限",
+      "description": "花海佑芽在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-004",
+      "name": "过人的胜负直觉",
+      "description": "花海佑芽在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-005",
+      "name": "能量补给！",
+      "description": "花海佑芽在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-006",
+      "name": "令人兴奋的收藏",
+      "description": "花海佑芽在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-007",
+      "name": "佑芽专属定制",
+      "description": "花海佑芽在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-hume-refine-008",
+      "name": "任务完成了！",
+      "description": "花海佑芽在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-jsna-000",
@@ -6306,6 +6656,46 @@
       "description": "十王星南挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-jsna-refine-001",
+      "name": "永无止境的挑战",
+      "description": "十王星南在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-002",
+      "name": "是时候一展指挥才能了",
+      "description": "十王星南在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-003",
+      "name": "我还有的是办法",
+      "description": "十王星南在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-004",
+      "name": "身经百战的气度",
+      "description": "十王星南在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-005",
+      "name": "偶像力补给！",
+      "description": "十王星南在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-006",
+      "name": "引以为傲的收藏",
+      "description": "十王星南在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-007",
+      "name": "星南专属定制",
+      "description": "十王星南在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-jsna-refine-008",
+      "name": "任务完成了呢",
+      "description": "十王星南在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-kcna-000",
       "name": "等级1的新人偶像",
       "description": "观看仓本千奈的True End"
@@ -6496,6 +6886,46 @@
       "description": "仓本千奈挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-kcna-refine-001",
+      "name": "了不起的成果",
+      "description": "仓本千奈在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-002",
+      "name": "出手阔绰",
+      "description": "仓本千奈在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-003",
+      "name": "每天都在进步！",
+      "description": "仓本千奈在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-004",
+      "name": "踏实的脚步",
+      "description": "仓本千奈在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-005",
+      "name": "笑容补给♪",
+      "description": "仓本千奈在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-006",
+      "name": "心动收藏",
+      "description": "仓本千奈在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-007",
+      "name": "千奈专属定制",
+      "description": "仓本千奈在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kcna-refine-008",
+      "name": "任务完成了哇！",
+      "description": "仓本千奈在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-kllj-000",
       "name": "光",
       "description": "观看葛城莉莉娅的True End"
@@ -6684,6 +7114,46 @@
       "id": "achieve-p_idol-kllj-039",
       "name": "每一次挑战都化作力量",
       "description": "葛城莉莉娅挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-001",
+      "name": "稳步向前",
+      "description": "葛城莉莉娅在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-002",
+      "name": "现在正是用它的时候",
+      "description": "葛城莉莉娅在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-003",
+      "name": "掌握这份力量",
+      "description": "葛城莉莉娅在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-004",
+      "name": "一步一步，稳扎稳打",
+      "description": "葛城莉莉娅在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-005",
+      "name": "勇气补给",
+      "description": "葛城莉莉娅在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-006",
+      "name": "一点一滴的收藏",
+      "description": "葛城莉莉娅在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-007",
+      "name": "莉莉娅专属定制",
+      "description": "葛城莉莉娅在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-kllj-refine-008",
+      "name": "任务完成了……！",
+      "description": "葛城莉莉娅在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-shro-000",
@@ -6881,6 +7351,46 @@
       "description": "筱泽广挑战{threshold}次竞技场"
     },
     {
+      "id": "achieve-p_idol-shro-refine-001",
+      "name": "吃苦也正合我意",
+      "description": "筱泽广在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-002",
+      "name": "赌一赌那份可能性",
+      "description": "筱泽广在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-003",
+      "name": "成长空间十足",
+      "description": "筱泽广在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-004",
+      "name": "好辛苦、好开心",
+      "description": "筱泽广在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-005",
+      "name": "能量、补充",
+      "description": "筱泽广在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-006",
+      "name": "最喜欢的收藏",
+      "description": "筱泽广在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-007",
+      "name": "广专属定制",
+      "description": "筱泽广在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-shro-refine-008",
+      "name": "任务、完成了",
+      "description": "筱泽广在TOPS中达成{threshold}个训练・考试中出现的任务"
+    },
+    {
       "id": "achieve-p_idol-ssmk-000",
       "name": "迈出的一步",
       "description": "观看紫云清夏的True End"
@@ -6953,7 +7463,7 @@
     {
       "id": "achieve-p_idol-ssmk-012",
       "name": "潮流完美掌握",
-      "description": "在紫云清夏的培育中使用P饮料{threshold}次"
+      "description": "在紫云清夏的培育中使用{threshold}次P饮料"
     },
     {
       "id": "achieve-p_idol-ssmk-013",
@@ -7069,6 +7579,46 @@
       "id": "achieve-p_idol-ssmk-039",
       "name": "挑战的足迹",
       "description": "紫云清夏挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-001",
+      "name": "做个能挺起胸膛的自己",
+      "description": "紫云清夏在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-002",
+      "name": "精打细算小能手♪",
+      "description": "紫云清夏在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-003",
+      "name": "磨练出的实力",
+      "description": "紫云清夏在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-004",
+      "name": "展翅的轨迹",
+      "description": "紫云清夏在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-005",
+      "name": "动力补给♪",
+      "description": "紫云清夏在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-006",
+      "name": "闪闪发光的收藏",
+      "description": "紫云清夏在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-007",
+      "name": "清夏专属定制",
+      "description": "紫云清夏在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ssmk-refine-008",
+      "name": "任务完成～♪",
+      "description": "紫云清夏在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achieve-p_idol-ttmr-000",
@@ -7264,6 +7814,46 @@
       "id": "achieve-p_idol-ttmr-039",
       "name": "让人跃跃欲试的较量",
       "description": "月村手毬挑战{threshold}次竞技场"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-001",
+      "name": "全力以赴，理所当然",
+      "description": "月村手毬在TOPS中突破{threshold}次区段"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-002",
+      "name": "能用的就用",
+      "description": "月村手毬在TOPS中使用{threshold}P点数"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-003",
+      "name": "永不满足的进取心",
+      "description": "月村手毬在TOPS中累计获得{threshold}张技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-004",
+      "name": "刷新最佳纪录",
+      "description": "月村手毬在TOPS中使用{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-005",
+      "name": "体力补给",
+      "description": "月村手毬在TOPS中使用{threshold}次P饮料"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-006",
+      "name": "全都想要的收藏",
+      "description": "月村手毬在TOPS中累计获得{threshold}个P道具"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-007",
+      "name": "手毬专属定制",
+      "description": "月村手毬在TOPS中自定义{threshold}次技能卡"
+    },
+    {
+      "id": "achieve-p_idol-ttmr-refine-008",
+      "name": "任务，完成",
+      "description": "月村手毬在TOPS中达成{threshold}个训练・考试中出现的任务"
     },
     {
       "id": "achievement_char_hume-024",

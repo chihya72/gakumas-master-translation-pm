@@ -207,8 +207,11 @@ primary_key_rules = {
                             "playProduceDescriptions.produceStepType", "playProduceDescriptions.produceStepBusinessType", "playProduceDescriptions.targetId",
                             "playEffectProduceDescriptions.produceDescriptionType", "playEffectProduceDescriptions.examDescriptionType", "playEffectProduceDescriptions.examEffectType",
                             "playEffectProduceDescriptions.produceCardGrowEffectType", "playEffectProduceDescriptions.produceCardCategory", "playEffectProduceDescriptions.produceCardMovePositionType",
-                            "playEffectProduceDescriptions.produceStepType", "playEffectProduceDescriptions.produceStepBusinessType", "playEffectProduceDescriptions.targetId"],
-                           ["produceDescriptions.text", "playProduceDescriptions.text", "playEffectProduceDescriptions.text"]],  # 嵌套List Obj
+                            "playEffectProduceDescriptions.produceStepType", "playEffectProduceDescriptions.produceStepBusinessType", "playEffectProduceDescriptions.targetId",
+                            "examMissionProduceDescriptions.produceDescriptionType", "examMissionProduceDescriptions.examDescriptionType", "examMissionProduceDescriptions.examEffectType",
+                            "examMissionProduceDescriptions.produceCardGrowEffectType", "examMissionProduceDescriptions.produceCardCategory", "examMissionProduceDescriptions.produceCardMovePositionType",
+                            "examMissionProduceDescriptions.produceStepType", "examMissionProduceDescriptions.produceStepBusinessType", "examMissionProduceDescriptions.targetId"],
+                           ["produceDescriptions.text", "playProduceDescriptions.text", "playEffectProduceDescriptions.text", "examMissionProduceDescriptions.text"]],  # 嵌套List Obj
     "ProduceGroup": [["id"], ["name", "description"]],
     # "ProduceGroupLiveCommon": [[], []],
     "ProduceGrowthPanel": [["id", "level", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",

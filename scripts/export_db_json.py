@@ -94,6 +94,9 @@ def collect_translatable_text(data_obj, primary_keys):
     # 2) 构建 baseKey (把所有主键值拼在一起)
     pk_parts = []
     for pk in primary_keys:
+        # 任务描述的类型和标签只用于保留结构，避免改变已有触发器的翻译键。
+        if pk.startswith("examMissionProduceDescriptions."):
+            continue
         if "." not in pk:
             val = data_obj.get(pk, "")
             pk_parts.append(str(val))
@@ -127,6 +130,9 @@ def collect_translatable_text(data_obj, primary_keys):
                         fullKey = baseKey + "|" + new_prefix
                         result[fullKey] = v
                 elif isinstance(v, list):
+                    # 空任务描述是对象数组，不能按字符串列表导出为 [LA_F]。
+                    if new_prefix == "examMissionProduceDescriptions" and not v:
+                        continue
                     if (len(v) > 0) and (not isinstance(v[0], str)):
                         traverse(v, new_prefix)
                     else:

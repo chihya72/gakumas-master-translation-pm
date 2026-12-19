@@ -621,9 +621,21 @@
         },
         {
             "helpCategoryId": "help-lesson",
+            "id": "lesson-cardstatusenchant",
+            "order": 22,
+            "name": "成長"
+        },
+        {
+            "helpCategoryId": "help-lesson",
             "id": "lesson-effect",
             "order": 12,
             "name": "発生する効果"
+        },
+        {
+            "helpCategoryId": "help-lesson",
+            "id": "lesson-examstatusenchant",
+            "order": 21,
+            "name": "持続効果"
         },
         {
             "helpCategoryId": "help-lesson",
@@ -1440,6 +1452,72 @@
             "id": "producer-ranking-season",
             "order": 2,
             "name": "シーズン"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine",
+            "order": 1,
+            "name": "TOPSとは"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-approach",
+            "order": 5,
+            "name": "TOPSの進め方"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-details",
+            "order": 2,
+            "name": "開催について"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-exam",
+            "order": 7,
+            "name": "試験（TOPS）"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-lesson",
+            "order": 6,
+            "name": "レッスン（TOPS）"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-main-memory",
+            "order": 3,
+            "name": "メインメモリー編成"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-mission",
+            "order": 10,
+            "name": "TOPSミッション"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-others",
+            "order": 11,
+            "name": "その他"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-ranking-class",
+            "order": 9,
+            "name": "等級とランキング"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-retry",
+            "order": 8,
+            "name": "再挑戦について"
+        },
+        {
+            "helpCategoryId": "help-refine",
+            "id": "refine-sub-memory",
+            "order": 4,
+            "name": "サブメモリー編成"
         },
         {
             "helpCategoryId": "help-research-event",
