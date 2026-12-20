@@ -139,6 +139,18 @@ def import_main(base_json, translated_json, output_json):
     print(f"合并完成: {output_json}")
 
 
+def refresh_description_rules(output_dir):
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    if Path(output_dir).resolve() != root / "data" or not (root / "description_rules.json").is_file():
+        return
+    if __package__:
+        from .description_rules import generate
+    else:
+        from description_rules import generate
+    generate(root)
+
+
 def main(base_dir, translated_dir, output_dir="merged"):
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
@@ -150,6 +162,7 @@ def main(base_dir, translated_dir, output_dir="merged"):
                 base_json = os.path.join(base_dir, file)
                 output_json = os.path.join(output_dir, file)
                 import_main(base_json, translated_json, output_json)
+    refresh_description_rules(output_dir)
 
 
 if __name__ == "__main__":

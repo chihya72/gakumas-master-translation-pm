@@ -9,3 +9,7 @@ gen-todo:
 
 merge:
 	python scripts/incremental_merge.py
+
+.PHONY: description-rules
+description-rules:
+	python scripts/description_rules.py

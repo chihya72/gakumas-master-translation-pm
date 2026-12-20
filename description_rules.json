@@ -1,0 +1,464 @@
+{
+  "mode": "apply",
+  "trace": false,
+  "rules": {
+    "hand": {
+      "match": [{"target":"Label_ProduceCardPositionType_Hand"},"が<nobr>{N}枚</nobr>になるように、山札にあるスキルカードを、ランダムに",{"target":"Label_ProduceCardPositionType_Hand"},"に移動"],
+      "emit": ["为了使",0,"的数量",1,2,3],
+      "special": true
+    },
+    "entry": {
+      "match": [{"effect":"ExamFullPower"},"になった時、"],
+      "emit": ["进入",0,{"replace":1,"text":"的时候，"}]
+    },
+    "entry-direct": {
+      "match": [{"target":"Label_OnHitEffect"},"で",{"effect":["ExamConcentration","ExamPreservation"]},"になった時、"],
+      "emit": [0,{"replace":1,"text":"下进入"},2,{"replace":3,"text":"的时候，"}]
+    },
+    "stage2-direct": {
+      "match": [{"target":"Label_OnHitEffect"},"で",{"effect":"ExamConcentration"},"2段階目になった時、"],
+      "emit": [0,{"replace":1,"text":"下进入"},2,{"replace":3,"text":"2阶段的时候，"}]
+    },
+    "entry-this-direct": {
+      "match": [{"target":"Label_OnHitEffect"},"で",{"effect":["ExamConcentration","ExamPreservation"]},"になった時、この"],
+      "emit": [0,{"replace":1,"text":"下进入"},2,{"replace":3,"text":"的时候，这个"}]
+    },
+    "increase": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"増加"],
+      "emit": [0,{"replace":1,"text":"上升量增加"},2]
+    },
+    "duration": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"増加 "],
+      "emit": [0,{"replace":1,"text":"上升量增加"},2,{"replace":3,"text":" "}]
+    },
+    "review": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"増加（"],
+      "emit": [0,{"replace":1,"text":"上升量增加"},2,{"replace":3,"text":"（"}]
+    },
+    "decrease": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"減少 "],
+      "emit": [0,{"replace":1,"text":"上升量减少"},2,{"replace":3,"text":" "}]
+    },
+    "decrease-review": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"減少（"],
+      "emit": [0,{"replace":1,"text":"上升量减少"},2,{"replace":3,"text":"（"}]
+    },
+    "enthusiasm": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamLesson"},"上昇量を",{"exam":"ExamValue"},"増加\n"],
+      "emit": [0,{"replace":1,"text":"上升量增加"},2,{"replace":3,"text":"\n"}]
+    },
+    "quantity": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["の増加量を",{"exam":"ExamValue"},"増加"],
+      "emit": [{"replace":0,"text":"的增加量增加"},1]
+    },
+    "quantity-add": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["の増加量を",{"exam":"ExamValue"},"追加"],
+      "emit": [{"replace":0,"text":"的增加量追加"},1,{"replace":2,"text":"（加算）"}]
+    },
+    "quantity-down": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["の増加量が",{"exam":"ExamValue"},"減少"],
+      "emit": [{"replace":0,"text":"的增加量减少"},1]
+    },
+    "tired": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["ターン開始時、体力が",{"exam":"ExamValue"},"減少 "],
+      "emit": [{"replace":0,"text":"回合开始时，体力减少"},1,{"replace":2,"text":" "}]
+    },
+    "cost-up": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["スキルカードの消費体力が",{"exam":"ExamValue"},"増加 "],
+      "emit": [{"replace":0,"text":"技能卡的消耗体力增加"},1,{"replace":2,"text":" "}]
+    },
+    "cost-down": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["スキルカードの消費体力を",{"exam":"ExamValue"},"減少 "],
+      "emit": [{"replace":0,"text":"技能卡消耗的体力减少"},1,{"replace":2,"text":" "}]
+    },
+    "recovery": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["体力回復効果を",{"exam":"ExamValue"},"増加"],
+      "emit": [{"replace":0,"text":"体力回复效果增加"},1]
+    },
+    "draw-down": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["ターン開始時に引くスキルカードが",{"exam":"ExamValue"},"枚減少 "],
+      "emit": [{"replace":0,"text":"回合开始时抽取的技能卡减少"},1,{"replace":2,"text":"张 "}]
+    },
+    "value-change": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["パラメータ上昇値変更",{"effect":"ExamLesson"},"上昇値が",{"exam":"ExamValue"},"以下なら",{"exam":"ExamValue2"},"にする "],
+      "emit": [0,"：",1,2,3,{"replace":4,"text":"以下的时候，将其变更为"},5,{"replace":6,"text":" "}]
+    },
+    "value-result": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["スキルカードの",{"effect":"ExamLesson"},"上昇値が",{"exam":"ExamValue2"},"以下なら",{"exam":"ExamValue"},"になる "],
+      "emit": [0,1,2,3,{"replace":4,"text":"以下的时候，变为"},5,{"replace":6,"text":" "}]
+    },
+    "fixed-score": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["固定パラメータ",{"effect":"ExamLesson"},"を増加させる"],
+      "emit": [0,"会使",1,{"replace":2,"text":"增加"}]
+    },
+    "metamorphosis": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"jp":"メタモルフォーゼ（支度）"},"終了後、",{"jp":"メタモルフォーゼ（披露）"},"になる"],
+      "emit": [0,{"replace":1,"text":"结束后，变为"},2]
+    },
+    "high-spirits": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamBlock"},"を",{"exam":"ExamValue"},"増加。体力減少時、高揚が1減少"],
+      "emit": [0,{"replace":1,"text":"增加"},2,{"replace":3,"text":"点。体力减少时，高扬减少1点"}]
+    },
+    "change-full": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamFullPower"},"に変更時、"],
+      "emit": ["变更为",0,{"replace":1,"text":"时，"}]
+    },
+    "hold": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamFullPower"},"に変更時、手札に移動する\n"],
+      "emit": ["变更为",0,{"replace":1,"text":"时，向手牌中移动\n"}]
+    },
+    "preserve": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"jp":"のんびり"},"から",{"jp":"温存"},"には変更できない\n"],
+      "emit": ["无法从",0,1,2,{"replace":3,"text":"\n"}]
+    },
+    "preserve-reverse": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"jp":"温存"},"から",{"jp":"のんびり"},"に変更した場合、"],
+      "emit": ["从",0,1,2,{"replace":3,"text":"时，"}]
+    },
+    "direct-hold": {
+      "match": [{"target":"Label_ProduceCardPositionType_Hold"},"にあるスキルカードをコストを消費せず使用"],
+      "emit": ["直接使用",0,{"replace":1,"text":"中的技能卡，不消耗花费值"}]
+    },
+    "direct-sr": {
+      "match": ["ランダムな手札にある",{"target":"Label_MentalSkillCard"},"（SR）1枚をコストを消費せず使用"],
+      "emit": [{"replace":0,"text":"直接使用手牌中随机的1张"},1,{"replace":2,"text":"（SR），不消耗花费值"}]
+    },
+    "ignore-block": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"effect":"ExamBlock"},"を無視して体力を消費"],
+      "emit": ["无视",0,{"replace":1,"text":"，仅消耗体力"}]
+    },
+    "min-buff": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"jp":"やる気"},"か",{"jp":"好印象"},"の最小値に応じて、1ごとに、"],
+      "emit": ["取",0,{"replace":1,"text":"和"},2,{"replace":3,"text":"中较小的值，每有1点，"}]
+    },
+    "grow-until": {
+      "tables": ["ProduceDescriptionLabel"],
+      "ids": ["Label_ProduceCardGrowEffect"],
+      "match": [{"target":"Convert_002"},"終了まで、スキルカードの性能を変化させる\n対象の効果を持たないスキルカードには影響しない"],
+      "emit": ["技能卡的性能会发生变化，直到",0,{"replace":1,"text":"结束\n不影响没有目标效果的技能卡"}]
+    },
+    "training-upgrade": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"target":"Convert_002"},"終了までスキルカードを強化"],
+      "emit": ["将技能卡强化至",0,{"replace":1,"text":"结束"}]
+    },
+    "no-full": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["が10以上の場合でも、効果中は",{"effect":"ExamFullPower"},"にならない\n",{"effect":"ExamFullPower"},"状態の場合は、ターン終了時に",{"effect":"ExamFullPower"},"を解除する"],
+      "emit": [{"replace":0,"text":"在10以上，效果期间也不会进入"},1,{"replace":2,"text":"\n处于"},3,{"replace":4,"text":"状态时，回合结束时解除"},5]
+    },
+    "stance": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["指針を",{"jp":["強気","温存"]},"に変更する\nすでに"],
+      "emit": [{"replace":0,"text":"将指针变更为"},1,{"replace":2,"text":"\n已经是"}]
+    },
+    "stance-relaxed": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["指針を",{"jp":"のんびり"},"に変更する\n"],
+      "emit": [{"replace":0,"text":"将指针变更为"},1,{"replace":2,"text":"\n"}]
+    },
+    "fixed-cost": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["スキルカードの使用に必要な",{"jp":"固定体力消費"},"コストが増加"],
+      "emit": [{"replace":0,"text":"使用技能卡时，"},1,{"replace":2,"text":"的花费值增加"}]
+    },
+    "fixed-cost-minus": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["スキルカードの使用に必要な",{"jp":"固定体力消費"},"コストを減少"],
+      "emit": [{"replace":0,"text":"使用技能卡时，"},1,{"replace":2,"text":"的花费值减少"}]
+    },
+    "unaffected-gain": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"type":"ProduceExamEffectType"},"増加効果を持たないスキルカードには影響しない\n"],
+      "emit": ["不影响没有增加",0,{"replace":1,"text":"效果的技能卡\n"}]
+    },
+    "unaffected-gain-minus": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"type":"ProduceExamEffectType"},"増加効果を持たないスキルカードには影響しない\n増加値は0にならない\n"],
+      "emit": ["不影响没有增加",0,{"replace":1,"text":"效果的技能卡\n增加值不会变为0\n"}]
+    },
+    "unaffected-score": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"type":"ProduceExamEffectType"},"上昇効果を持たないスキルカードには影響しない\n"],
+      "emit": ["不影响没有",0,{"replace":1,"text":"上升效果的技能卡\n"}]
+    },
+    "unaffected-score-minus": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"type":"ProduceExamEffectType"},"上昇効果を持たないスキルカードには影響しない\n上昇値は0にならない\n"],
+      "emit": ["不影响没有",0,{"replace":1,"text":"上升效果的技能卡\n上升值不会变为0\n"}]
+    },
+    "unaffected-score-count": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"type":"ProduceExamEffectType"},"上昇効果を持たないスキルカードには影響しない\n上昇回数は0にならない\n"],
+      "emit": ["不影响没有",0,{"replace":1,"text":"上升效果的技能卡\n上升次数不会变为0\n"}]
+    },
+    "plan": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": ["「",{"jp":["好調","好印象"]},"」や「",{"jp":["集中","やる気"]},"」を活用して育成するプラン"],
+      "emit": [{"replace":0,"text":"灵活运用「"},1,2,3,{"replace":4,"text":"」进行育成的方案"}]
+    },
+    "stance-plan": {
+      "tables": ["ProduceDescriptionLabel"],
+      "match": [{"jp":"指針"},"「",{"jp":"全力"},"」「",{"jp":"強気"},"」「",{"jp":"温存"},"」を活用して育成するプラン"],
+      "emit": ["灵活运用",0,1,2,3,4,5,6,{"replace":7,"text":"」进行育成的方案"}]
+    },
+    "change-stance": {
+      "tables": ["ProduceCard","ProduceExamEffect","ProduceExamStatusEnchant","ProduceItem","ProduceSkill","ProduceCustomizeItem","ProduceExamGimmickEffectGroup","ProduceExamTrigger","ProduceCardStatusEnchant","ProduceDrink"],
+      "match": [{"jp":["全力","温存","強気","のんびり"]},"に変更"],
+      "emit": [{"replace":1,"text":"变更为"},0]
+    },
+    "change-stage": {
+      "match": [{"jp":["強気","温存"]},{"jp":"2"},"段階目に変更"],
+      "emit": ["变更为",0,1,{"replace":2,"text":"阶段"}]
+    },
+    "diff-exam-recovery-up": {
+      "tables": ["ProduceGrowthPanel"],
+      "match": ["試験前の体力回復量を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"考试前的体力回复量增加"},1]
+    },
+    "diff-class-cost-up": {
+      "tables": ["ProduceItem"],
+      "match": ["授業の消費体力が",{"type":"DiffText"},"増加\n"],
+      "emit": [{"replace":0,"text":"授课消耗的体力增加"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-consult-price-up": {
+      "tables": ["ProduceItem"],
+      "match": ["相談の全項目が",{"type":"DiffText"},"割増\n"],
+      "emit": [{"replace":0,"text":"咨询的全部项目涨价"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-exam-recovery-down": {
+      "tables": ["ProduceItem"],
+      "match": ["試験前の体力回復量が",{"type":"DiffText"},"減少\n"],
+      "emit": [{"replace":0,"text":"考试前的体力回复量减少"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-class-cost-down": {
+      "tables": ["ProduceItem"],
+      "match": ["授業の消費体力を",{"type":"DiffText"},"減少\n"],
+      "emit": [{"replace":0,"text":"授课消耗的体力减少"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-rival-down": {
+      "tables": ["ProduceItem"],
+      "match": ["ライバルのスコアが",{"type":"DiffText"},"減少"],
+      "emit": [{"replace":0,"text":"对手的得分减少"},1]
+    },
+    "diff-line-rival-down": {
+      "tables": ["ProduceItem"],
+      "match": ["ライバルのスコアが",{"type":"DiffText"},"減少\n"],
+      "emit": [{"replace":0,"text":"对手的得分减少"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-custom-discount": {
+      "tables": ["ProduceItem"],
+      "match": ["次の特別指導のカスタマイズを",{"type":"DiffText"},"割引\n"],
+      "emit": [{"replace":0,"text":"下次特别指导的自定义技能卡优惠"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-rival": {
+      "match": ["ライバルのスコアが",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"对手的得分增加"},1]
+    },
+    "diff-line-rival": {
+      "match": ["ライバルのスコアが",{"type":"DiffText"},"増加\n"],
+      "emit": [{"replace":0,"text":"对手的得分增加"},1,{"replace":2,"text":"\n"}]
+    },
+    "diff-skill-support": {
+      "match": ["このサポートカードのスキルカードサポート発生率を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"这张支援卡的技能卡支援发生概率增加"},1]
+    },
+    "diff-fans": {
+      "match": ["オーディションで獲得するファン投票数を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"试镜获得的粉丝投票数增加"},1]
+    },
+    "diff-fans-work": {
+      "match": ["営業で獲得するファン投票数を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"营业获得的粉丝投票数增加"},1]
+    },
+    "diff-stars": {
+      "match": ["獲得するスター性を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"可获得的星耀值增加"},1]
+    },
+    "diff-param": {
+      "match": ["このサポートカードのイベントによるパラメータ上昇を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"这张支援卡的事件所提供的属性值上升量增加"},1]
+    },
+    "diff-points": {
+      "match": ["このサポートカードのイベントによる獲得Pポイントを",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"通过这张支援卡的事件获得的P点数增加"},1]
+    },
+    "diff-hp": {
+      "match": ["このサポートカードのイベントによる体力回復量を",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"这张支援卡的事件所提供的体力回复量增加"},1]
+    },
+    "diff-bonus": {
+      "match": ["試験・オーディション時のスコアボーナスを",{"type":"DiffText"},"増加"],
+      "emit": [{"replace":0,"text":"考试・试镜时的得分加成增加"},1]
+    },
+    "diff-line-cost": {
+      "match": ["お出かけのPポイント消費量が",{"type":"DiffText"},"増加\n"],
+      "emit": [{"replace":0,"text":"外出的P点数消耗量增加"},1,{"replace":2,"text":"\n"}]
+    },
+    "until": {
+      "match": [{"target":"Convert_002"},"終了まで、"],
+      "emit": ["直到",0,{"replace":1,"text":"结束，"}]
+    },
+    "until-count": {
+      "match": [{"target":"Convert_002"},"終了まで、（"],
+      "emit": ["直到",0,{"replace":1,"text":"结束，（"}]
+    },
+    "times": {
+      "match": [{"exam":"CustomizeEffectCount"},"回まで発動）"],
+      "emit": ["最多发动",0,{"replace":1,"text":"次）"}]
+    },
+    "times-turn": {
+      "match": [{"exam":"CustomizeEffectCount"},"回まで発動・ターン内1回まで）"],
+      "emit": ["最多发动",0,{"replace":1,"text":"次・每回合限1次）"}]
+    },
+    "select-normal": {
+      "match": ["スキルカードを選択して異なるスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": [{"replace":0,"text":"将一张技能卡"},1,"为另一张技能卡"]
+    },
+    "select-except-normal": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なるスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张技能卡"]
+    },
+    "select-ssr": {
+      "match": ["スキルカードを選択して異なるスキルカード（高確率でSSR）に",{"jp":"セレクトチェンジ"}],
+      "emit": [{"replace":0,"text":"将一张技能卡"},1,"为另一张技能卡（大概率SSR）"]
+    },
+    "select-except-ssr": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なるスキルカード（高確率でSSR）に",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张技能卡（大概率SSR）"]
+    },
+    "select-lesson": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与集中相关的另一张技能卡"]
+    },
+    "select-buff": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与好调相关的另一张技能卡"]
+    },
+    "select-energy": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与干劲相关的另一张技能卡"]
+    },
+    "select-review": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与好印象相关的另一张技能卡"]
+    },
+    "select-strong": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる強気関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与强气相关的另一张技能卡"]
+    },
+    "select-full": {
+      "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる全力関係のスキルカードに",{"jp":"セレクトチェンジ"}],
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与全力相关的另一张技能卡"]
+    },
+    "outing-change-sr-energy": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与干劲相关的技能卡"]
+    },
+    "outing-change-sr-lesson": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与集中相关的技能卡"]
+    },
+    "outing-change-sr-buff": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与好调相关的技能卡"]
+    },
+    "outing-change-sr-review": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与好印象相关的技能卡"]
+    },
+    "outing-change-sr-strong": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる強気・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与强气・温存相关的技能卡"]
+    },
+    "outing-change-sr-full": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる全力・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与全力・温存相关的技能卡"]
+    },
+    "outing-change-two-energy": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与干劲相关的技能卡"]
+    },
+    "outing-change-two-lesson": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与集中相关的技能卡"]
+    },
+    "outing-change-two-buff": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与好调相关的技能卡"]
+    },
+    "outing-change-two-review": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与好印象相关的技能卡"]
+    },
+    "outing-change-two-strong": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる強気・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与强气・温存相关的技能卡"]
+    },
+    "outing-change-two-full": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる全力・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与全力・温存相关的技能卡"]
+    },
+    "named-card-change": {
+      "tables": ["ProduceSkill"],
+      "match": [{"type":"ProduceCard"},"か",{"type":"ProduceCard"},"を",{"type":"ProduceCard"},"に",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [0,1,2,3,4,6]
+    },
+    "change-then-upgrade": {
+      "tables": ["ProduceStepEventSuggestion","ProduceSkill"],
+      "match": ["して",{"jp":"強化","target":"Label_ProduceCardUpgrade"}],
+      "emit": [{"replace":0,"text":"并"},1]
+    },
+    "generate-count": {
+      "special": true,
+      "match": ["を",{"jp":["山札のランダムな位置","手札","捨札"]},"に<nobr>{N}枚</nobr>",{"jp":"生成"}],
+      "emit": [{"replace":0,"text":"会在"},1,"中",3,{"replace":2,"text":"<nobr>{N}张</nobr>"}]
+    },
+    "top-move": {
+      "match": [{"jp":"山札の一番上"},"に移動"],
+      "emit": [0,{"replace":1,"text":"移动"}]
+    },
+    "top-generate": {
+      "match": ["を",{"jp":"山札の一番上"},"に",{"jp":"生成"}],
+      "emit": [{"replace":0,"text":"会"},{"replace":2,"text":"在"},1,3],
+      "special": true
+    }
+  }
+}

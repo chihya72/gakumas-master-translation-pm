@@ -3,16 +3,56 @@
 
 import os
 import json
-import shutil
 import sys
 import csv
 from datetime import datetime
+from pathlib import Path
 
-# 添加 scripts 目录到路径，以便导入其他模块
-sys.path.append(os.path.join(os.path.dirname(__file__), 'scripts'))
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-import import_db_json
-import export_db_json
+from scripts import import_db_json
+
+
+def preview_descriptions(merged, new_keys, pending=None):
+    """用户确认合并之后，先检查本轮内容，编辑完成才写入 data。"""
+    from trans_tools.description_scenarios import pending_inputs
+
+    print("\n正在检查本轮描述与现有调序规则的匹配情况…", flush=True)
+    overrides, touched = pending_inputs(ROOT, merged, new_keys)
+    if not touched:
+        print("本轮没有需要拼接的描述，跳过调序检查和气泡编辑。")
+        return
+    from trans_tools.description_inspector import main as show_inspector
+    return show_inspector(prepare=lambda: prepare_descriptions(overrides, touched, merged, pending))
+
+
+def prepare_descriptions(overrides, touched, merged, pending=None):
+    """只读全库匹配在窗口的工作线程中执行。"""
+    from trans_tools.description_scenarios import inspect
+    from trans_tools.bubble_workspace import Workspace
+
+    report = inspect(ROOT, overrides, touched, extra_special=pending)
+    changes = [s for s in report["scenes"] if s.get("reason")]
+    matches = sum(1 for s in report["scenes"] if s["hits"] and
+                  (s["key"], s["field"]) in touched.get(s["table"], ()))
+    count = sum(map(len, touched.values()))
+    print(f"本轮有 {count} 组拼接描述，{matches} 组命中调序规则，提示 {len(report['warnings'])} 条")
+    for note in report["warnings"]:
+        print("  调序提示", note)
+    for s in changes[:3]:
+        print(" ", s["reason"], s["table"], s["name"] or s["key"].split("|")[0], s["field"])
+    session = Workspace(ROOT, report, overrides=overrides, touched=touched, merged=merged)
+    if pending:
+        stage_exceptions(session.files, pending)
+        session.special = pending
+    if matches:
+        print("请先核对命中场景。完成检查或关闭检查窗口后自动进入气泡编辑器。")
+    else:
+        print("本轮描述未命中调序规则，直接进入气泡编辑器。")
+    print("气泡编辑器中选择「完成并导入」继续，或取消本轮导入。", flush=True)
+    return report, session, bool(matches)
 
 
 def get_todo_new_files():
@@ -43,7 +83,8 @@ def pretranslated_to_kv_files_single(root_dir: str, translated_file: str, json_f
             orig_data = json.load(f)  # key: 日文
 
         for k, orig_jp in orig_data.items():
-            temp_output[k] = translated_data.get(orig_jp, orig_jp)
+            if orig_jp in translated_data:
+                temp_output[k] = translated_data[orig_jp]
     
     return temp_output
 
@@ -76,84 +117,48 @@ def load_special_mappings(json_filename):
     return special_mappings, special_keys
 
 
-def extract_complete_item_from_source(json_filename, item_id, source_dir="./gakumasu-diff/json"):
-    """从源文件中提取完整的条目信息"""
-    source_file = os.path.join(source_dir, json_filename)
-    if not os.path.exists(source_file):
-        print(f"    ⚠️  找不到源文件: {source_file}")
-        return {}
-    
-    try:
-        with open(source_file, 'r', encoding='utf-8') as f:
-            source_data = json.load(f)
-        
-        # 提取该item_id的所有相关键值对
-        item_mappings = {}
-        for key, value in source_data.items():
-            if key.startswith(item_id + "|"):
-                item_mappings[key] = value
-        
-        return item_mappings
-    except Exception as e:
-        print(f"    ⚠️  读取源文件失败 {source_file}: {e}")
-        return {}
+def conflict_targets(jp, cn, previous, todo, normal, special):
+    """new 按日文给出译文。只为能够确定的新增、变更或唯一键创建特例。"""
+    from collections import defaultdict
+
+    groups = defaultdict(list)
+    for key, value in todo.items():
+        source = jp[key]
+        if (value and value != source and key not in special and source in normal
+                and value != normal[source]):
+            groups[source].append(key)
+
+    pending, shared = {}, set()
+    for source, keys in groups.items():
+        changed = {k for k in keys if k not in cn or (k in previous and previous[k] != source)}
+        if not changed and len(keys) == 1 and cn.get(keys[0]) == normal[source]:
+            changed.add(keys[0])
+        for key in keys:
+            if key in changed:
+                pending[key] = todo[key]
+            elif len(keys) > 1:
+                # 日文相同不等于语境相同。不要把新条目的译文套到已有用例上。
+                shared.add(key)
+    return pending, shared
 
 
-def save_smart_resolved_exceptions(json_filename, smart_exceptions):
-    """
-    保存智能解决的特例到special_mapping
-    
-    TODO: 当gakumasu-diff有更新时，需要完善以下逻辑：
-    1. 从gakumasu-diff/json中提取完整的新增条目
-    2. 对比data和diff，确定哪些是真正的新增内容
-    3. 为每个条目创建完整的special mapping文件
-    
-    当前版本：仅基于冲突键创建映射，待真实数据验证后完善
-    """
-    if not smart_exceptions:
-        return
-        
-    special_mapping_dir = "./special_mapping"
-    file_base_name = json_filename[:-5]  # 移除.json扩展名
-    category_dir = os.path.join(special_mapping_dir, file_base_name)
-    
-    # 按条目ID分组
-    exceptions_by_item = {}
-    for exception in smart_exceptions:
-        key = exception["key"]
-        # 提取条目ID（例如从pitem_tower_001-exam_review-1-stage_022-1|...中提取pitem_tower_001-exam_review-1-stage_022-1）
-        item_id = key.split("|")[0]
-        if item_id not in exceptions_by_item:
-            exceptions_by_item[item_id] = []
-        exceptions_by_item[item_id].append(exception)
-    
-    # 为每个条目创建完整的special mapping
-    for item_id, exceptions in exceptions_by_item.items():
-        print(f"    🔍 处理特例条目: {item_id}")
-        
-        # 从gakumasu-diff中提取完整的条目
-        complete_mappings = extract_complete_item_from_source(json_filename, item_id)
-        
-        if not complete_mappings:
-            print(f"    ⚠️  无法找到条目 {item_id} 的完整信息")
-            continue
-        
-        # 应用todo/new的特例翻译到完整映射中
-        for exception in exceptions:
-            key = exception["key"]
-            if key in complete_mappings:
-                complete_mappings[key] = exception["todo_new_translation"]
-        
-        # 创建目录
-        if not os.path.exists(category_dir):
-            os.makedirs(category_dir)
-            
-        # 保存special mapping文件
-        special_file = os.path.join(category_dir, f"{item_id}.json")
-        with open(special_file, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(complete_mappings, f, ensure_ascii=False, indent=2)
-        
-        print(f"    💾 已创建特例映射: {item_id}.json ({len(complete_mappings)} 条完整映射)")
+def stage_exceptions(files, pending):
+    """与气泡编辑共用同一个暂存区，只更新指定的完整键，不覆盖同一 ID 的其他特例。"""
+    for table, updates in pending.items():
+        by_item = {}
+        for key, text in updates.items():
+            item, sep, _ = key.partition("|")
+            if not sep or not item or item in (".", "..") or any(c in item for c in '\\/:*?"<>|'):
+                raise ValueError(f"特殊映射的条目 ID 无效：{table} {key}")
+            by_item.setdefault(item, {})[key] = text
+        for item, entries in by_item.items():
+            path = files.root / "special_mapping" / table / (item + ".json")
+            mapping = files.mapping(path)
+            if mapping.keys() & entries.keys():
+                raise ValueError(f"{path.name} 中已存在该特殊映射，请重新合并。")
+            files.put(path, {**mapping, **entries})
+        cache = files.root / "pretranslate_todo" / "temp_key_cn" / (table + ".json")
+        files.put(cache, {**files.mapping(cache), **updates})
 
 
 def is_special_key(key, special_keys):
@@ -164,13 +169,71 @@ def is_special_key(key, special_keys):
     return False
 
 
+def reused_description_tables(root, explicit):
+    """Find new descriptions whose whole table can be resolved without a new file.
+
+    Do not retranslate any existing row. Only additive changes with a complete
+    translation and the same original structure can enter the normal preview.
+    """
+    from scripts import description_rules as rules
+    from scripts.export_db_json import collect_translatable_text
+
+    pre = root / "pretranslate_todo"
+    for path in sorted((root / "gakumasu-diff" / "json").glob("*.json")):
+        if path.name in explicit:
+            continue
+        old_path = root / "data" / path.name
+        jp_path = pre / "temp_key_jp" / path.name
+        cn_path = pre / "temp_key_cn" / path.name
+        if (not all(p.is_file() for p in (old_path, jp_path, cn_path))
+                or b"ProduceDescriptionType_" not in path.read_bytes()):
+            continue
+        jp, cn = rules.read(jp_path), rules.read(cn_path)
+        added = jp.keys() - cn.keys()
+        if not any("Descriptions[" in k.rpartition("|")[2] for k in added):
+            continue
+        base, current = rules.read(path), rules.read(old_path)
+        keys = base["rules"]["primaryKeys"]
+        if keys != current["rules"]["primaryKeys"]:
+            continue
+        # Never create a synthetic todo/new file or import a stale temp key.
+        def export(data):
+            return {k: v for row in data["data"]
+                    for k, v in collect_translatable_text(row, keys).items()}
+        if export(base) != jp or export(current) != cn or not cn.keys() <= jp.keys():
+            continue
+        normal_path = pre / "jp_cn" / path.name
+        normal = rules.read(normal_path) if normal_path.is_file() else {}
+        special = {}
+        for p in sorted((root / "special_mapping" / path.stem).glob("*.json")):
+            special.update(rules.read(p))
+        resolved = {k: special.get(k, normal.get(jp[k])) for k in added}
+        if not all(isinstance(v, str) and v for v in resolved.values()):
+            print(f"  {path.name} 有新增描述未完整翻译，请先处理对应的 todo。")
+            continue
+        merged = {k: cn[k] if k in cn else resolved[k] for k in jp}
+        previous = {rules.base_key(row, keys): row for row in current["data"]}
+        changed = False
+        for row in base["data"]:
+            old = previous.pop(rules.base_key(row, keys), {})
+            import_db_json.fill_back_translations(row, keys, merged, path.name)
+            if any(row.get(k) != v for k, v in old.items() if v != []):
+                break
+            changed |= any(isinstance(v, list) and len(v) >= 2 and not old.get(k)
+                           and isinstance(v[0], dict) and "produceDescriptionType" in v[0]
+                           for k, v in row.items())
+        else:
+            if changed and not previous:
+                yield path.name, merged, added
+
+
 def incremental_merge():
     """
     增量合并流程：
-    1. 只处理 todo/new 中存在的文件
+    1. 处理 todo/new 中存在的文件及可完全复用译文的纯新增描述
     2. 对这些文件进行优先级合并：todo/new > jp_cn > temp_key_cn(data)
     3. 生成冲突报告CSV
-    4. 只更新对应的 data 文件
+    4. 用户确认后检查调序和编辑气泡，完成后才导入对应的 data 文件
     """
     new_files_dir = "./pretranslate_todo/todo/new"
     old_trans_dir = "./pretranslate_todo/temp_key_cn"
@@ -190,8 +253,10 @@ def incremental_merge():
     
     # 1. 获取需要处理的文件列表
     todo_files = get_todo_new_files()
-    if not todo_files:
-        print("❌ todo/new 目录中没有找到翻译文件，无需合并")
+    reused = list(reused_description_tables(ROOT, todo_files))
+    if not todo_files and not reused:
+        print("todo/new 没有待合并文件，按当前 data 刷新显示规则")
+        import_db_json.refresh_description_rules(data_dir)
         return
     
     print(f"📋 发现需要处理的文件 ({len(todo_files)} 个):")
@@ -202,7 +267,16 @@ def incremental_merge():
     
     # 2. 处理每个文件
     all_conflicts = {}
+    pending_exceptions = {}
     processed_files = []
+    merged, new_keys = {}, {}
+
+    for filename, translations, added in reused:
+        print(f"  {filename} 无需新译文，已有内容不变，新增 {len(added)} 个键，加入本轮预览。")
+        with open(os.path.join(output_dir, filename), "w", encoding="utf-8", newline="\n") as stream:
+            json.dump(translations, stream, ensure_ascii=False, indent=4)
+        merged[filename], new_keys[filename] = translations, added
+        processed_files.append(filename)
     
     for json_filename in todo_files:
         print(f"\n📝 处理文件: {json_filename}")
@@ -255,7 +329,12 @@ def incremental_merge():
         # 合并翻译并记录冲突
         final_key_cn_data = {}
         conflicts = []
-        smart_exceptions = []  # 收集智能解决的特例
+        previous = {}
+        previous_path = ROOT / "pretranslate_todo" / "temp_key_jp_old" / json_filename
+        if previous_path.is_file():
+            previous = json.loads(previous_path.read_text(encoding="utf-8-sig"))
+        smart_exceptions, shared = conflict_targets(
+            new_key_jp_data, old_key_cn_data, previous, todo_new_kv, jp_cn_data, special_mappings)
         
         todo_new_count = 0
         jp_cn_count = 0
@@ -281,7 +360,7 @@ def incremental_merge():
             available_translations = {}
             
             # todo/new 翻译
-            if key in todo_new_kv and todo_new_kv[key] != jp_value:  # 确保不是未翻译的日文
+            if todo_new_kv.get(key) and todo_new_kv[key] != jp_value:  # 确保不是未翻译的日文
                 available_translations["todo/new"] = todo_new_kv[key]
             
             # jp_cn 翻译
@@ -292,54 +371,31 @@ def incremental_merge():
             if key in old_key_cn_data and old_key_cn_data[key] != jp_value:  # 确保不是未翻译的日文
                 available_translations["data"] = old_key_cn_data[key]
             
-            # 智能冲突解决：如果jp_cn和data翻译一致，而todo/new不同，则优先使用jp_cn/data
-            # 这种情况说明jp_cn/data是通用翻译，而todo/new可能是特例
-            smart_resolution = False
-            if (len(available_translations) >= 2 and 
-                "jp_cn" in available_translations and 
-                "data" in available_translations and
-                "todo/new" in available_translations):
-                
-                jp_cn_trans = available_translations["jp_cn"]
-                data_trans = available_translations["data"]
-                todo_new_trans = available_translations["todo/new"]
-                
-                if jp_cn_trans == data_trans and jp_cn_trans != todo_new_trans:
-                    # jp_cn和data一致，todo/new不同：使用jp_cn/data的翻译
-                    used_translation = jp_cn_trans
-                    source = "jp_cn(智能解决)"
-                    jp_cn_count += 1
-                    smart_resolution = True
-                    
-                    # 收集特例信息
-                    smart_exceptions.append({
-                        "key": key,
-                        "jp_value": jp_value,
-                        "todo_new_translation": todo_new_trans,
-                        "used_translation": jp_cn_trans
-                    })
-                    
-                    print(f"    🧠 智能解决冲突: {key[:50]}... 使用通用翻译 '{jp_cn_trans}' 而非特例 '{todo_new_trans}'")
-            
-            # 如果没有智能解决，按原有优先级选择翻译
-            if not smart_resolution:
-                if "todo/new" in available_translations:
-                    used_translation = available_translations["todo/new"]
-                    source = "todo/new"
-                    todo_new_count += 1
-                elif "jp_cn" in available_translations:
-                    used_translation = available_translations["jp_cn"]
-                    source = "jp_cn"
-                    jp_cn_count += 1
-                elif "data" in available_translations:
-                    used_translation = available_translations["data"]
-                    source = "data"
-                    old_count += 1
-                else:
-                    used_translation = jp_value
-                    source = "原文"
-                    untranslated_count += 1
-            
+            if key in smart_exceptions:
+                used_translation = smart_exceptions[key]
+                source = "todo/new（待保存为特殊映射）"
+                special_count += 1
+            elif key in shared:
+                used_translation = old_key_cn_data[key]
+                source = "同文旧键（保留原译）"
+                old_count += 1
+            elif "todo/new" in available_translations:
+                used_translation = available_translations["todo/new"]
+                source = "todo/new"
+                todo_new_count += 1
+            elif "jp_cn" in available_translations:
+                used_translation = available_translations["jp_cn"]
+                source = "jp_cn"
+                jp_cn_count += 1
+            elif "data" in available_translations:
+                used_translation = available_translations["data"]
+                source = "data"
+                old_count += 1
+            else:
+                used_translation = jp_value
+                source = "原文"
+                untranslated_count += 1
+
             final_key_cn_data[key] = used_translation
             
             # 记录冲突（多个来源有不同翻译）
@@ -367,16 +423,20 @@ def incremental_merge():
         if conflict_count > 0:
             print(f"    ⚠️  发现冲突: {conflict_count} 个")
         
-        # 保存智能解决的特例
+        # 确认前只记录冲突，不提前写入特殊映射。
         if smart_exceptions:
-            print(f"    🧠 智能解决了 {len(smart_exceptions)} 个特例")
-            save_smart_resolved_exceptions(json_filename, smart_exceptions)
-        
+            print(f"    🧠 识别到 {len(smart_exceptions)} 个特例")
+            pending_exceptions[Path(json_filename).stem] = smart_exceptions
+        if shared:
+            print(f"    同文旧键 {len(shared)} 处保留原译。请核对冲突 CSV，单独修改请指定完整键。")
+
         # 记录冲突和处理的文件
         if conflicts:
             all_conflicts[json_filename] = conflicts
         
         processed_files.append(json_filename)
+        merged[json_filename] = final_key_cn_data
+        new_keys[json_filename] = set(todo_new_kv)
         print(f"    ✅ 文件处理完成: {json_filename}")
     
     # 3. 生成冲突报告CSV
@@ -416,15 +476,32 @@ def incremental_merge():
         print("\n❌ 没有文件被处理，合并操作结束")
         return
     
-    print(f"\n✅ 增量合并完成！")
+    print("\n✅ 本轮译文合并完成，尚未导入 data。")
     print(f"📁 处理的文件: {len(processed_files)} 个")
     print(f"📁 合并结果保存在: {output_dir}")
-    
-    # 4. 询问是否继续执行增量导入
-    user_input = input("\n🚀 是否继续执行增量导入，将翻译更新到 data 文件夹？(y/N): ").lower().strip()
+
+    # 4. 冲突报告确认后再启动窗口。CSV 只用于核对，不作为导入数据。
+    if all_conflicts:
+        print("如需修正冲突，请选 N，修改翻译源文件后重新执行 make merge。")
+    user_input = input("\n是否继续导入？有拼接描述时先检查调序和编辑，再写入 data (y/N) ").lower().strip()
     if user_input in ['y', 'yes']:
+        try:
+            session = preview_descriptions(merged, new_keys, pending_exceptions)
+        except Exception as error:
+            print(f"⚠️  调序预览未完成，未导入 data。{error}")
+            raise
+        if session is False:
+            print("已取消本轮导入，气泡暂存已放弃，data 未更新。")
+            return
         print("📤 开始增量导入翻译到 data 文件夹...")
-        
+        if session is not None:
+            session.commit()
+        elif pending_exceptions:
+            from trans_tools.bubble_workspace import Edits
+            files = Edits(ROOT)
+            stage_exceptions(files, pending_exceptions)
+            files.commit()
+
         # 只导入处理过的文件
         for json_filename in processed_files:
             base_file = os.path.join(gakumasu_json_dir, json_filename)
@@ -437,12 +514,11 @@ def incremental_merge():
             else:
                 print(f"  ⚠️  跳过 {json_filename}：缺少必要文件")
         
+        import_db_json.refresh_description_rules(data_dir)
         print("✅ 增量导入完成！")
     else:
-        print("⏸️  跳过导入步骤")
-        print(f"💡 如需手动导入特定文件，请运行：")
-        print(f"   python scripts/import_db_json.py")
-    
+        print("⏸️  跳过调序检查、气泡编辑和导入步骤，data 未更新。")
+
     # 5. 显示摘要
     print(f"\n📋 操作摘要:")
     print(f"   - 处理文件数: {len(processed_files)}")

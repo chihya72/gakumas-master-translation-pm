@@ -14,6 +14,14 @@ LOG_DIR.mkdir(exist_ok=True)
 
 TOOLS = [
     {
+        "title": "调序规则检查与气泡编辑",
+        "desc": "查看命中场景和同表用例，编辑普通翻译、特殊映射和调序规则。",
+        "script": ROOT / "trans_tools" / "description_inspector.py",
+        "console": False,
+        "tag": "GUI",
+        "button": "检查 / 编辑",
+    },
+    {
         "title": "更新 JP-CN 映射文件",
         "desc": "更新日中映射数据，适合在控制台中查看执行日志。",
         "script": ROOT / "trans_tools" / "jp_cn.py",
@@ -218,7 +226,7 @@ class ToolCard(ctk.CTkFrame):
 
         button = ctk.CTkButton(
             self,
-            text="启动",
+            text=tool.get("button", "启动"),
             width=92,
             height=38,
             corner_radius=12,
