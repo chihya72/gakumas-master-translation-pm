@@ -354,87 +354,137 @@
     },
     "select-lesson": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与集中相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与集中相关的技能卡"]
     },
     "select-buff": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与好调相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与好调相关的技能卡"]
     },
     "select-energy": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与干劲相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与干劲相关的技能卡"]
     },
     "select-review": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与好印象相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与好印象相关的技能卡"]
     },
     "select-strong": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる強気関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与强气相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与强气相关的技能卡"]
     },
     "select-full": {
       "match": [{"jp":"トラブルカード"},"以外のスキルカードを選択して異なる全力関係のスキルカードに",{"jp":"セレクトチェンジ"}],
-      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为与全力相关的另一张技能卡"]
+      "emit": ["将",0,{"replace":1,"text":"以外的一张技能卡"},2,"为另一张与全力相关的技能卡"]
     },
     "outing-change-sr-energy": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与干劲相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与干劲相关的技能卡"]
     },
     "outing-change-sr-lesson": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与集中相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与集中相关的技能卡"]
     },
     "outing-change-sr-buff": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与好调相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与好调相关的技能卡"]
     },
     "outing-change-sr-review": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与好印象相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与好印象相关的技能卡"]
     },
     "outing-change-sr-strong": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる強気・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与强气・温存相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与强气・温存相关的技能卡"]
     },
     "outing-change-sr-full": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nスキルカードを選択して異なる全力・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择技能卡，"},1,"为另一张与全力・温存相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n选择一张技能卡"},1,"为另一张与全力・温存相关的技能卡"]
     },
     "outing-change-two-energy": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与干劲相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与干劲相关的技能卡"]
     },
     "outing-change-two-lesson": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与集中相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与集中相关的技能卡"]
     },
     "outing-change-two-buff": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与好调相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与好调相关的技能卡"]
     },
     "outing-change-two-review": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与好印象相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与好印象相关的技能卡"]
     },
     "outing-change-two-strong": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる強気・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与强气・温存相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与强气・温存相关的技能卡"]
     },
     "outing-change-two-full": {
       "tables": ["ProduceStepEventSuggestion"],
       "match": ["分回復\nランダムなPドリンクを2つ獲得\nスキルカードを選択して異なる全力・温存関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
-      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择技能卡，"},1,"为另一张与全力・温存相关的技能卡"]
+      "emit": [{"replace":0,"text":"\n获得随机P饮料2瓶\n选择一张技能卡"},1,"为另一张与全力・温存相关的技能卡"]
+    },
+    "random-basic-change": {
+      "tables": ["ProduceStepEventDetail"],
+      "match": ["ランダムな名前に「基本」を含むスキルカードを異なるスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"随机名字包含「基础」的技能卡"},1,"为另一张技能卡"]
+    },
+    "random-basic-change-recovery": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムな名前に「基本」を含むスキルカードを異なるスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n随机名字包含「基础」的技能卡"},1,"为另一张技能卡"]
+    },
+    "random-basic-change-drink": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": ["分回復\nランダムなPドリンク（SR以上）を獲得\nランダムな名前に「基本」を含むスキルカードを異なるスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"\n获得随机P饮料（SR以上）\n随机名字包含「基础」的技能卡"},1,"为另一张技能卡"]
+    },
+    "item-card-change": {
+      "tables": ["ProduceItem"],
+      "match": ["スキルカードを選択して異なるスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": [{"replace":0,"text":"选择一张技能卡"},1,"为另一张技能卡"]
+    },
+    "change-except-lesson": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なる集中関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与集中相关的技能卡"]
+    },
+    "change-except-buff": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なる好調関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与好调相关的技能卡"]
+    },
+    "change-except-energy": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なるやる気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与干劲相关的技能卡"]
+    },
+    "change-except-review": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なる好印象関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与好印象相关的技能卡"]
+    },
+    "change-except-strong": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なる強気関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与强气相关的技能卡"]
+    },
+    "change-except-full": {
+      "tables": ["ProduceStepEventSuggestion"],
+      "match": [{"jp":"トラブルカード","target":"Label_TroubleSkillCard"},"以外のスキルカードを選択して異なる全力関係のスキルカードに",{"jp":"チェンジ","target":"Label_ProduceCardChange"}],
+      "emit": ["从",0,{"replace":1,"text":"以外的技能卡中选择一张"},2,"为另一张与全力相关的技能卡"]
     },
     "named-card-change": {
       "tables": ["ProduceSkill"],
@@ -450,6 +500,14 @@
       "special": true,
       "match": ["を",{"jp":["山札のランダムな位置","手札","捨札"]},"に<nobr>{N}枚</nobr>",{"jp":"生成"}],
       "emit": [{"replace":0,"text":"会在"},1,"中",3,{"replace":2,"text":"<nobr>{N}张</nobr>"}]
+    },
+    "active-count-move": {
+      "match": ["ランダムな山札か捨札の",{"jp":"アクティブスキルカード"},"<nobr>{N}枚</nobr>を"],
+      "emit": [{"replace":0,"text":"牌堆或弃牌中随机"},{"replace":2,"text":"<nobr>{N}张</nobr>"},1,"向"]
+    },
+    "active-count-upgrade": {
+      "match": [{"jp":["ランダムな","ランダムな手札の"],"type":"PlainText"},{"jp":"アクティブスキルカード"},"<nobr>{N}枚</nobr>を",{"jp":"レッスン中強化"}],
+      "emit": [0,{"replace":2,"text":"<nobr>{N}张</nobr>"},1,"在",3]
     },
     "top-move": {
       "match": [{"jp":"山札の一番上"},"に移動"],

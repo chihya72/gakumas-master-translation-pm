@@ -14,6 +14,14 @@ LOG_DIR.mkdir(exist_ok=True)
 
 TOOLS = [
     {
+        "title": "ApiTrace · 服务器 UI 文本采集",
+        "desc": "临时切换 DMM 采集版，自动采集、核对按钮和数字模板，按分类写入 GenericTrans。",
+        "script": ROOT / "trans_tools" / "api_trace_ui.py",
+        "console": False,
+        "tag": "DMM",
+        "button": "打开采集页",
+    },
+    {
         "title": "调序规则检查与气泡编辑",
         "desc": "查看命中场景和同表用例，编辑普通翻译、特殊映射和调序规则。",
         "script": ROOT / "trans_tools" / "description_inspector.py",
@@ -217,7 +225,7 @@ class ToolCard(ctk.CTkFrame):
 
         path_label = ctk.CTkLabel(
             left,
-            text=str(tool["script"].relative_to(ROOT)),
+            text=os.path.relpath(tool["script"], ROOT),
             font=ctk.CTkFont(family="Consolas", size=11),
             text_color="#9ca3af",
             anchor="w",

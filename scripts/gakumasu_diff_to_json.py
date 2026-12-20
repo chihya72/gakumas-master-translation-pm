@@ -49,7 +49,7 @@ primary_key_rules = {
     # "ForceAppVersion": [[], []],
     # "GashaAnimation": [[], []],
     # "GashaAnimationStep": [[], []],
-    "GashaButton": [["id", "order"], ["name", "description", "appealText", "highAppealText"]],
+    "GashaButton": [["id", "order"], ["name", "description", "appealText", "highAppealText", "bottomAppealText"]],
     # "GuildDonationItem": [[], []],
     # "GuildReaction": [[], []],
     "GvgRaid": [["id", "order"], ["name"]],
