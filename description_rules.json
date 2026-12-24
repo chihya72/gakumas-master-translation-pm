@@ -505,9 +505,28 @@
       "match": ["ランダムな山札か捨札の",{"jp":"アクティブスキルカード"},"<nobr>{N}枚</nobr>を"],
       "emit": [{"replace":0,"text":"牌堆或弃牌中随机"},{"replace":2,"text":"<nobr>{N}张</nobr>"},1,"向"]
     },
+    "active-two-to-hand": {
+      "match": ["ランダムな山札か捨札にある",{"jp":"アクティブスキルカード"},"2枚を",{"jp":"手札"},"に移動"],
+      "emit": [0,{"replace":2,"text":"2张"},1,"向",3,4]
+    },
     "active-count-upgrade": {
       "match": [{"jp":["ランダムな","ランダムな手札の"],"type":"PlainText"},{"jp":"アクティブスキルカード"},"<nobr>{N}枚</nobr>を",{"jp":"レッスン中強化"}],
       "emit": [0,{"replace":2,"text":"<nobr>{N}张</nobr>"},1,"在",3]
+    },
+    "refine-obtain": {
+      "tables": ["RefinePark"],
+      "match": [{"type":["ProduceItem","ProduceCard"]},"を獲得"],
+      "emit": [1,0]
+    },
+    "refine-obtain-line": {
+      "tables": ["RefinePark"],
+      "match": [{"type":["ProduceItem","ProduceCard"]},"を獲得\n"],
+      "emit": [{"replace":1,"text":"获得"},0,"\n"]
+    },
+    "search-deck-trouble-count": {
+      "tables": ["ProduceCardSearch"],
+      "match": ["山札の",{"target":"Label_TroubleSkillCard"},"2枚"],
+      "emit": [{"replace":0,"text":"牌堆中的"},2,1]
     },
     "top-move": {
       "match": [{"jp":"山札の一番上"},"に移動"],
