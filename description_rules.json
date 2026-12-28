@@ -536,6 +536,27 @@
       "match": ["を",{"jp":"山札の一番上"},"に",{"jp":"生成"}],
       "emit": [{"replace":0,"text":"会"},{"replace":2,"text":"在"},1,3],
       "special": true
+    },
+    "excluded-card-count": {
+      "match": ["除外にある",{"type":"ProduceCard"},"{N}枚につき、"],
+      "emit": [{"replace":0,"text":"除外中每有{N}张「"},1,{"replace":2,"text":"」，"}]
+    },
+    "excluded-card-count-note": {
+      "match": ["</nobr>（除外にある",{"type":"ProduceCard"},"{N}枚につき、"],
+      "emit": [{"replace":0,"text":"</nobr>（除外中每有{N}张「"},1,{"replace":2,"text":"」，"}]
+    },
+    "next-card-repeat": {
+      "match": ["次に使用する",{"type":"ProduceCard","target":"p_card-02-ido-3_212"},"の効果をもう<nobr>"],
+      "emit": [{"replace":0,"text":"下次使用「"},1,{"replace":2,"text":"」时，效果额外发动<nobr>"}]
+    },
+    "on-card-play": {
+      "match": [{"type":"ProduceCard","target":"p_card-01-ido-3_340"},"使用時、"],
+      "emit": ["使用「",0,{"replace":1,"text":"」时，"}]
+    },
+    "support-item-obtain": {
+      "tables": ["ProduceStepEventDetail"],
+      "match": [{"type":"ProduceItem","target":["pitem_02-3-360-0","pitem_02-3-432-0"]},"を獲得"],
+      "emit": [1,0]
     }
   }
 }

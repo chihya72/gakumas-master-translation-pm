@@ -79,6 +79,24 @@
             "bottomAppealText": "あと{0}回"
         },
         {
+            "id": "gasha_button_01120-select-pickup-001",
+            "order": 1,
+            "name": "有償10回ガシャ",
+            "description": "有償10回ガシャ",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": "あと{0}回"
+        },
+        {
+            "id": "gasha_button_01120-ssr-50-001",
+            "order": 1,
+            "name": "1回引く",
+            "description": "有償1回ガシャ",
+            "appealText": "1回限り",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
             "id": "gasha_button_animate-ssr-00630",
             "order": 1,
             "name": "有償10回ガシャ",
@@ -655,6 +673,15 @@
             "bottomAppealText": ""
         },
         {
+            "id": "gasha_button-01120-wednesday-001-ticket-01",
+            "order": 1,
+            "name": "チケットで引く",
+            "description": "チケットで引く",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
             "id": "gasha_button-640-fes",
             "order": 1,
             "name": "5回ガシャ",
@@ -674,6 +701,15 @@
         },
         {
             "id": "gasha_button-continuous-002",
+            "order": 2,
+            "name": "アイテムで引く",
+            "description": "引き放題ガシャ",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
+            "id": "gasha_button-continuous-003",
             "order": 2,
             "name": "アイテムで引く",
             "description": "引き放題ガシャ",
@@ -1078,6 +1114,15 @@
             "bottomAppealText": ""
         },
         {
+            "id": "gasha_ticket_ssr_button-13",
+            "order": 1,
+            "name": "新春記念SSR確定ガシャチケットで引く",
+            "description": "SSR確定1連",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
             "id": "gasha_ticket_ssr_button-5",
             "order": 1,
             "name": "1.5th アニバーサリー記念SSR確定ガシャチケットで引く",
@@ -1123,10 +1168,28 @@
             "bottomAppealText": ""
         },
         {
+            "id": "gasha-ticket-ssr-idol-livetour_button-01",
+            "order": 1,
+            "name": "ライブツアー限定 SSR Pアイドル確定ガシャチケットで引く",
+            "description": "ライブツアー限定SSRアイドル確定1連",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
             "id": "gasha-ticket-ssr-idol-seasons_button-01",
             "order": 1,
             "name": "シーズン限定 SSR Pアイドル確定ガシャチケットで引く",
             "description": "シーズン限定SSRアイドル確定1連",
+            "appealText": "",
+            "highAppealText": "",
+            "bottomAppealText": ""
+        },
+        {
+            "id": "gasha-ticket-ssr-support-livetour_button-01",
+            "order": 1,
+            "name": "ライブツアー限定 SSR サポートカード確定ガシャチケットで引く",
+            "description": "ライブツアー限定SSRサポートカード確定1連",
             "appealText": "",
             "highAppealText": "",
             "bottomAppealText": ""
