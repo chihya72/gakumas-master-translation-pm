@@ -1,5 +1,12 @@
+.PHONY: update solver-check solver-update
 update:
-	python scripts/update_master_data.py
+	python -m scripts.update_master_data
+
+solver-check:
+	python -m scripts.update_master_data --solver-check
+
+solver-update:
+	python -m scripts.update_master_data --solver-update
 
 backup:
 	python scripts/pretranslate_process.py --backup

@@ -85,12 +85,18 @@ Actions 将原始 YAML 直接提交到本仓库的 `gakumasu-diff/orig`，
 无需额外下载或复制。`scripts/update_master_data.py` 先执行本仓库的
 `git pull --ff-only`，成功后运行原有 `scripts/gakumasu_diff_to_json.py`，
 输出 `gakumasu-diff/json`。拉取失败或转换进程返回错误时，更新脚本返回非零退出码。
-日常可直接运行更新脚本；`make update` 只保留调用入口。
+日常运行更新脚本和 `make update` 会走同一个入口。装有本地 Wheel 工具时，转换成功后还会自动检查并按需推送求解订阅。仅更新主表可运行 `python -m scripts.update_master_data --skip-solver`。
 如只需取得最新 YAML，执行 `git pull --ff-only` 即可；JSON 转换仍在本机执行。
 如已拉取 YAML，可直接运行 `python scripts/gakumasu_diff_to_json.py`。
 ```bash
 make update
 ```
+
+### 本地求解订阅
+
+- `make solver-check` 读取已拉取的原始 YAML，重新制包并离线对比，不提交或推送。获取核心版本需要联网。
+- `make solver-update` 独立执行检查和按需发布，适合主表转换完成后重试。只有候选包内容实际变化且通过插件回放时，才会向相邻的 `gkms_texture_data` 仓库 master 推送 `solver/solver-v1.json`。主表和译文不随订阅推送。
+- 默认使用 `D:\chinosk6\gkms-local-wheel`，可用 `GKMS_WHEEL_ROOT` 指定目录。未安装工具且未指定目录时，日常更新只处理主表。对比结果保存在 Wheel 的 `build\solver-update\report.json`。
 
 ### make gen-todo
 **功能**：生成待翻译文件（增强版）  
