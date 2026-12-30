@@ -85,7 +85,7 @@ Actions 将原始 YAML 直接提交到本仓库的 `gakumasu-diff/orig`，
 无需额外下载或复制。`scripts/update_master_data.py` 先执行本仓库的
 `git pull --ff-only`，成功后运行原有 `scripts/gakumasu_diff_to_json.py`，
 输出 `gakumasu-diff/json`。拉取失败或转换进程返回错误时，更新脚本返回非零退出码。
-日常运行更新脚本和 `make update` 会走同一个入口。装有本地 Wheel 工具时，转换成功后还会自动检查并按需推送求解订阅。仅更新主表可运行 `python -m scripts.update_master_data --skip-solver`。
+装有求解器工具时，日常更新脚本和 `make update` 转换成功后会执行检查。安装了三端集成工具的维护环境还会按需发布订阅。仅更新主表可运行 `python -m scripts.update_master_data --skip-solver`。
 如只需取得最新 YAML，执行 `git pull --ff-only` 即可；JSON 转换仍在本机执行。
 如已拉取 YAML，可直接运行 `python scripts/gakumasu_diff_to_json.py`。
 ```bash
@@ -94,9 +94,13 @@ make update
 
 ### 本地求解订阅
 
-- `make solver-check` 读取已拉取的原始 YAML，重新制包并离线对比，不提交或推送。获取核心版本需要联网。
-- `make solver-update` 独立执行检查和按需发布，适合主表转换完成后重试。只有候选包内容实际变化且通过插件回放时，才会向相邻的 `gkms_texture_data` 仓库 master 推送 `solver/solver-v1.json`。主表和译文不随订阅推送。
-- 默认使用 `D:\chinosk6\gkms-local-wheel`，可用 `GKMS_WHEEL_ROOT` 指定目录。未安装工具且未指定目录时，日常更新只处理主表。对比结果保存在 Wheel 的 `build\solver-update\report.json`。
+[GKMSMainWheel](https://github.com/chihya72/GKMSMainWheel/tree/main/solver) 维护主表编译器、搜索参数、游戏规则和通用测试。本仓库的 `scripts/solver_subscription.py` 组织对比和分发，原始输入为 `gakumasu-diff/orig` 及同目录上一级的 `master-version.txt`。中文译文不参与效果判定。
+
+- 通过 `GKMS_CORE_ROOT` 指向公开核心。也可与 MasterTrans 平级放置 `GKMSMainWheel`。已有 Wheel 开发环境自动识别其核心子模块，`GKMS_WHEEL_ROOT` 可覆盖集成仓位置。只需生成本地包时按公开核心说明执行，无需三端工程。
+- `make solver-check` 从本地 YAML 构建候选，使用相邻的 `gkms_texture_data` 作为订阅基准。命令读取公开分支和更新清单，不拉取主表、不发布。依赖 PowerShell 7、Python 3.11+ x64、numpy、PyYAML、zstandard、MSVC、Windows SDK、zlib 和 nlohmann/json，配置见公开核心说明。
+- `make solver-update` 另行执行发布检查。只有本地已安装客户端测试工具、实际发行版兼容检查通过、主表与线上版本核对一致且内容有变，才会向订阅仓的 master 提交 `solver/solver-v1.json`。没有本地工具的翻译环境可以正常更新原表。
+- 报告在 Wheel 的 `build/solver-update`，无三端工程时输出到公开核心的同名目录。查看 `index.html` 和 `report.json`。合并候选与原作者分别编译桌面原生库，以相同局面和预算对比。两个数据包在同一合并核心上比较。插件测试额外验证实际发行版本、选牌交互、采集和本地脱敏样例。
+- 规则检查包含自动再演、强制出牌、造牌、同名实例、费用、任务、手动模式和触发顺序。适应力α按两个等级分别测试 TOPS 和非 TOPS 的回合结束除外与重洗，合成对照和实际发生的局面分开解读。缺少算法或采集能力时需要升级插件。
 
 ### make gen-todo
 **功能**：生成待翻译文件（增强版）  

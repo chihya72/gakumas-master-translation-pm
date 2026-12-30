@@ -2,6 +2,11 @@
 import argparse
 import os
 from pathlib import Path
+
+if __package__:
+    from .solver_workspace import locations
+else:
+    from solver_workspace import locations
 import subprocess
 import sys
 
@@ -21,23 +26,32 @@ def update(root):
 
 
 def solver(root, *, publish, optional=False):
-    wheel = Path(os.environ.get("GKMS_WHEEL_ROOT", r"D:\chinosk6\gkms-local-wheel"))
-    script = wheel / "tools" / "solver_update.py"
-    if optional and not script.is_file() and "GKMS_WHEEL_ROOT" not in os.environ:
-        print("Local Wheel tools not installed. Skipping solver update.")
-        return
+    core, wheel = locations(root)
+    if not core:
+        if optional and not os.environ.get("GKMS_CORE_ROOT") and not os.environ.get("GKMS_WHEEL_ROOT"):
+            print("Public solver tools not installed. Skipping solver update.")
+            return
+        raise RuntimeError("Set GKMS_CORE_ROOT to a GKMSMainWheel checkout with solver/tools.")
+    script = root / "scripts" / "solver_subscription.py"
     command = [sys.executable, "-B", "-X", "utf8", "-u", str(script), "--root", str(root)]
-    if publish:
+    if publish and wheel:
         command.append("--publish")
+    elif publish and not optional:
+        raise RuntimeError("Publishing needs the installed Wheel release compatibility tests.")
+    print("Checking MasterTrans references, all manual modes, TOPS, HIF, tutorials, seminars, tours, "
+          "competition sections, card pools, HIF selection and cost traces, drink slots, "
+          "final stamina, score distribution, per-instance state and route A/B...", flush=True)
+    report = (wheel or core) / "build" / "solver-update" / "index.html"
     if subprocess.run(command, cwd=root).returncode:
-        raise RuntimeError("Solver update failed. Check the Wheel report and Git status above.")
+        raise RuntimeError(f"Solver check or publish failed. See the error above and the latest report at {report}")
+    print(f"Solver audit report: {report}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     options = parser.add_mutually_exclusive_group()
-    options.add_argument("--solver-check", action="store_true", help="Only run offline A/B, without publishing")
-    options.add_argument("--solver-update", action="store_true", help="Only run A/B and publish eligible data")
+    options.add_argument("--solver-check", action="store_true", help="Audit all manual modes, master references, effects and routes locally")
+    options.add_argument("--solver-update", action="store_true", help="Audit all manual modes, master references, effects and routes, then publish eligible data")
     options.add_argument("--skip-solver", action="store_true", help="Only pull YAML and convert JSON")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
