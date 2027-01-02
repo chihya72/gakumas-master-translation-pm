@@ -53,21 +53,38 @@ def remote(repo, url, branch):
     return git(repo, "ls-remote", "--exit-code", url, "refs/heads/" + branch).split()[0]
 
 
-def sources():
-    tags = git(CORE, "ls-remote", "--tags", FORK, "refs/tags/v*-wheel*").splitlines()
+def wheel_release_tag(tags):
+    """Select a published Wheel build and the public solver commit it points to."""
     versions = {}
     for line in tags:
-        oid, tag = line.split()
-        match = re.fullmatch(r"refs/tags/v(\d+)\.(\d+)\.(\d+)-wheel(\^\{\})?", tag)
-        if match:
-            version = tuple(map(int, match.groups()[:3]))
-            if match.group(4) or version not in versions:
-                versions[version] = oid  # prefer the peeled commit of annotated tags
+        oid, ref = line.split()
+        match = re.fullmatch(r"refs/tags/(v(\d+)\.(\d+)\.(\d+)-wheel(?:-([0-9a-f]{6}))?)(\^\{\})?", ref)
+        if not match:
+            continue
+        tag, major, minor, patch, suffix, peeled = match.groups()
+        key = (int(major), int(minor), int(patch), bool(suffix))
+        builds = versions.setdefault(key, {})
+        if peeled or tag not in builds:
+            builds[tag] = oid  # prefer the peeled commit of annotated tags
     if not versions:
         raise ValueError("No published Wheel version tag found")
-    version = max(versions)
-    return dict(tag="v%d.%d.%d-wheel" % version, tag_commit=versions[version],
-                fork_main=remote(CORE, FORK, "main"), upstream=remote(CORE, UPSTREAM, "main"))
+    builds = versions[max(versions)]
+    if len(builds) == 1:
+        return next(iter(builds.items()))
+    # Commit prefixes have no chronological ordering. Use the release marked
+    # latest on GitHub, never the lexicographically greatest commit prefix.
+    url = "https://api.github.com/repos/chihya72/GKMSMainWheel/releases/latest"
+    tag = json.loads(public_bytes(url, 1024 * 1024))["tag_name"]
+    if tag not in builds:
+        raise ValueError(f"Latest Wheel release {tag} does not match the published version tags")
+    return tag, builds[tag]
+
+
+def sources():
+    tags = git(CORE, "ls-remote", "--tags", FORK, "refs/tags/v*-wheel*").splitlines()
+    tag, commit = wheel_release_tag(tags)
+    return dict(tag=tag, tag_commit=commit, fork_main=remote(CORE, FORK, "main"),
+                upstream=remote(CORE, UPSTREAM, "main"))
 
 
 def merge_core(work, commits):

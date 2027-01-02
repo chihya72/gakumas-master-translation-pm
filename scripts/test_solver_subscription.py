@@ -11,6 +11,36 @@ from unittest.mock import patch
 import solver_subscription as update
 
 
+class WheelReleaseTagTests(unittest.TestCase):
+    def test_numeric_version_and_legacy_tag(self):
+        refs = ["older refs/tags/v3.6.9-wheel-58fb09", "new refs/tags/v3.6.10-wheel",
+                "other refs/tags/v3.6.10-wheel-test", "ignore refs/tags/v3.7.0-wheel-abc"]
+        self.assertEqual(update.wheel_release_tag(refs), ("v3.6.10-wheel", "new"))
+
+    def test_commit_suffix_wins_at_same_version_and_prefers_peeled(self):
+        tag = "v3.6.7-wheel-58fb09"
+        refs = ["old refs/tags/v3.6.7-wheel", f"object refs/tags/{tag}",
+                f"58fb09abc refs/tags/{tag}^{{}}", "other refs/tags/v3.6.7-wheel-58fb09-test"]
+        for order in (refs, reversed(refs)):
+            with self.subTest(order=type(order).__name__):
+                self.assertEqual(update.wheel_release_tag(order), (tag, "58fb09abc"))
+
+    def test_same_base_uses_published_release_not_commit_sort_order(self):
+        refs = ["ff2200a refs/tags/v3.6.7-wheel-ff2200", "1e45ab0 refs/tags/v3.6.7-wheel-1e45ab"]
+        with patch.object(update, "public_bytes", return_value=b'{"tag_name":"v3.6.7-wheel-1e45ab"}'):
+            self.assertEqual(update.wheel_release_tag(refs), ("v3.6.7-wheel-1e45ab", "1e45ab0"))
+        with patch.object(update, "public_bytes", return_value=b'{"tag_name":"v3.6.6-wheel"}'):
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                update.wheel_release_tag(refs)
+
+    def test_full_tag_reaches_release_source(self):
+        tag = "v3.6.7-wheel-58fb09"
+        with patch.object(update, "git", return_value=f"58fb09abc refs/tags/{tag}"), \
+                patch.object(update, "remote", side_effect=["fork", "upstream"]):
+            self.assertEqual(update.sources(), dict(tag=tag, tag_commit="58fb09abc",
+                                                   fork_main="fork", upstream="upstream"))
+
+
 class CandidateScopeTests(unittest.TestCase):
     def test_check_all_candidates_before_evaluating_effects(self):
         with tempfile.TemporaryDirectory() as tmp:
